@@ -110,6 +110,8 @@ td.notes{max-width:340px;overflow:hidden;text-overflow:ellipsis;font-size:12px}
 .card table.eq{width:auto;margin:0 10px 6px;font-size:12px;border-collapse:collapse}
 .card table.eq td{padding:2px 6px 2px 0;border:0;white-space:nowrap;background:none!important}.card table.eq td:first-child{font-weight:600;color:var(--ink2)}
 .card table.eq td:nth-child(2){color:var(--ink2);white-space:normal}
+.card .need{margin:0 10px 10px;padding:6px 8px;border-radius:3px;background:#fff4e5;color:#8a5a00;font-size:12px}
+.card .need span{color:var(--ink2);font-size:11px}
 .card .dedin{width:150px;height:24px;font-size:12px;background:#fff4e5;border-color:#e0a33a}
 .card .verdict{margin:0 10px 10px;padding:6px 8px;border-radius:3px;font-weight:600;font-size:12px}
 .card .verdict.ok{background:var(--okb);color:var(--ok)}.card .verdict.bad{background:var(--badb);color:var(--bad)}
@@ -141,7 +143,7 @@ details.method p{margin:6px 0;font-size:11.5px;color:var(--ink2);line-height:1.5
 <body>
 <header class="appbar">
   <div class="mark">CR</div><div class="ttl">Column Reactions</div><div class="sub">SAFE 2012 export × DXF plan</div>
-  <div class="sp"></div><span class="ver" id="ver">v2.3 · 2026-12-05</span><button class="upd" id="btnInstall" hidden>Install as app</button><a class="upd" id="btnUpd" href="https://claude.ai/artifact/Cy2RHQDPPaB21TBh2A8795" target="_blank" rel="noopener" hidden>Update</a><div class="by">Created by Ahmed Elsayed</div>
+  <div class="sp"></div><span class="ver" id="ver">v2.4 · 2026-12-05</span><button class="upd" id="btnInstall" hidden>Install as app</button><a class="upd" id="btnUpd" href="https://claude.ai/artifact/Cy2RHQDPPaB21TBh2A8795" target="_blank" rel="noopener" hidden>Update</a><div class="by">Created by Ahmed Elsayed</div>
 </header>
 
 <div class="toolbar">
@@ -826,7 +828,7 @@ const COLS=[
   {k:"R",t:"Reaction",c:"n",u:true,f:r=>r.R==null?"—":fmt(r.R,2)},
   {k:"pos",t:"Position",f:r=>posCell(r.pos,r)},
   {k:"pcode",t:"Punching case",c:"c",f:r=>r.punch?`<b>${esc(r.punch.cs)}</b>${r.punch.changed?" *":""}`:r.pcode?`<b>${esc(r.pcode)}</b>`:"—"},
-  {k:"punch",t:"qp / q all",c:"n",f:r=>r.punch?`<span class="pr ${r.punch.ok?"ok":"bad"}">${f3(r.punch.qp)} / ${f3(r.punch.qall)} ${r.punch.ok?"OK":"NOT OK"}</span>${r.punch.ded?` <span class="dedtag" title="Beam shear deducted">−${f2(r.punch.ded)}</span>`:""}`:"—",s:r=>r.punch?r.punch.qp/r.punch.qall:-1},
+  {k:"punch",t:"qp / q all",c:"n",f:r=>r.punch?`<span class="pr ${r.punch.ok?"ok":"bad"}">${f3(r.punch.qp)} / ${f3(r.punch.qall)} ${r.punch.ok?"OK":"NOT OK"}</span>${r.punch.ded?` <span class="dedtag" title="Beam shear deducted">−${f2(r.punch.ded)}</span>`:""}${!r.punch.ok?` <span class="dedtag" title="Smallest beam shear that makes it pass">needs ≥ ${f2(r.punch.minShear+r.punch.ded)}</span>`:""}`:"—",s:r=>r.punch?r.punch.qp/r.punch.qall:-1},
   {k:"area",t:"Area (m²)",c:"n",f:r=>fmt(r.area,4)},
   {k:"vol",t:"Volume (m³)",c:"n",f:r=>r.vol==null?"—":fmt(r.vol,3)},
   {k:"pt",t:"SAFE pt",c:"c",f:r=>esc(r.pt||"—")},
@@ -1300,7 +1302,9 @@ function computePunch(){
     const Ap=dcm*p, a=cs==="int"?4:cs==="cor"?2:3, root=Math.sqrt(fcu/gc);
     const q1=0.316*root, q2=0.8*root*(0.2+a*dcm/p), q3=0.316*root*(0.5+B/H), qall=Math.min(q1,q2,q3,cap);
     const beta=cs==="int"?1.15:cs==="cor"?1.5:1.3, qp=Qu*1e4*beta/(Ap*100);
-    r.punch={cs,src:w?"workbook":"tool",row:w&&w.row,cfText:w&&w.cfText,dcm,fcu,gc,cap,factor,ded,B,H,Qu,L,T,p,Ap,a,root,q1,q2,q3,qall,beta,qp,ok:qp<qall,pForm,pOv:w&&w.pOv!=null?w.pOv:null,changed:w&&w.case&&w.case!==r.pcode};
+    const QuAllow=qall*Ap*100/(beta*1e4); // largest Qu that still passes (t)
+    const minShear=Math.max(0,Math.ceil((r.R-QuAllow/factor-(own!=null?own:(w&&w.factor!=null?w.ded:0))+1e-6)*100)/100); // extra beam shear still needed, rounded up
+    r.punch={QuAllow,minShear,cs,src:w?"workbook":"tool",row:w&&w.row,cfText:w&&w.cfText,dcm,fcu,gc,cap,factor,ded,B,H,Qu,L,T,p,Ap,a,root,q1,q2,q3,qall,beta,qp,ok:qp<qall,pForm,pOv:w&&w.pOv!=null?w.pOv:null,changed:w&&w.case&&w.case!==r.pcode};
   }
 }
 const f2=v=>Number(v).toFixed(2), f3=v=>Number(v).toFixed(3);
@@ -1329,6 +1333,7 @@ function punchHtml(r){
     ${line("q<sub>p</sub>",`Qu × 10⁴ × β / (Ap × 100)`,`<b>${f3(P.qp)}</b>`)}
   </table>
   <div class="verdict ${P.ok?"ok":"bad"}">${P.ok?"OK":"NOT OK"} — q<sub>p</sub> ${f3(P.qp)} ${P.ok?"&lt;":"≥"} q<sub>all</sub> ${f3(P.qall)} N/mm² (${Math.round(P.qp/P.qall*100)}%)</div>
+  ${!P.ok?`<div class="need">Needs beam shear ≥ <b>${f2(P.minShear+P.ded)} ${u}</b> to pass<br><span>Qu allowed = q<sub>all</sub> × Ap × 100 / (β × 10⁴) = ${f2(P.QuAllow)} ${u} → reaction − Qu allowed / ${f2(P.factor)}. Compare with the actual shear of the beams framing into this column in SAFE.</span></div>`:""}
   ${P.changed?`<div class="hint" style="padding:0 10px 8px">Case taken from the workbook; the tool's own reading is <b>${esc(r.pcode)}</b>.</div>`:""}`;
 }
 // geometry of the punching perimeter in plan: rectangle around the column, offset d/2 except on free sides
@@ -1529,6 +1534,7 @@ $("btnExport").addEventListener("click",()=>{
       fx(`IF(D${n}="","",D${n}*10000*R${n}/(L${n}*100))`,P?+P.qp.toFixed(4):"",N3),
       fx(`IF(S${n}="","",IF(S${n}<Q${n},"OK","NOT OK"))`,P?(P.ok?"OK":"NOT OK"):"",alt?"cA":"c"),
       fx(`IF(S${n}="","",S${n}/Q${n})`,P?+(P.qp/P.qall).toFixed(3):"",N2),
+      fx(`IF(S${n}="","",IF(S${n}<Q${n},0,B${n}-Q${n}*L${n}*100/(R${n}*10000)/$D$5))`,P?(P.ok?0:+(P.minShear+P.ded).toFixed(3)):"",N2),
       {v:[r.pos,posDetail(r)].filter(Boolean).join(" — ")+(P&&P.changed?` (tool: ${r.pcode})`:""),s:alt?"noteA":"note"}];});
   const punSheet={name:"Punching",
     rows:[[{v:"PUNCHING SHEAR CHECK (ECP 203)",s:"title"}],
@@ -1537,11 +1543,11 @@ $("btnExport").addEventListener("click",()=>{
       [{v:"Upper limit q (N/mm²)",s:"k"},null,null,{v:+$("pCap").value||1.7,s:"inpN"}],
       [{v:"Load factor",s:"k"},null,null,{v:+$("pFac").value||1.5,s:"inpN"},{f:`"Reactions: load case "&${LC}&"${U}"`,v:`Reactions: load case ${X.combo}${U}`,s:"hintC"}],
       [],
-      ["No.","Reaction"+U,"Beam shear (t)","Qu"+U,"B (cm)","H (cm)","Case","d (cm)","L (cm)","T (cm)","p (cm)","Ap (cm²)","α","qcu1","qcu2","qcu3","q all","β","qp (N/mm²)","Check","qp / q all","Position"].map(h=>({v:h,s:"h"})),
+      ["No.","Reaction"+U,"Beam shear (t)","Qu"+U,"B (cm)","H (cm)","Case","d (cm)","L (cm)","T (cm)","p (cm)","Ap (cm²)","α","qcu1","qcu2","qcu3","q all","β","qp (N/mm²)","Check","qp / q all","Min beam shear to pass (t)","Position"].map(h=>({v:h,s:"h"})),
       [{v:"",s:"sub"},{v:"working",s:"sub"},{v:"only where it fails",s:"sub"},{v:"= factor × (R − ded.)",s:"sub"},{v:"short side",s:"sub"},{v:"long side",s:"sub"},{v:"int / cor / edge b / edge h",s:"sub"}],
       ...prow,[],[{v:"Created by Ahmed Elsayed",s:"credit"}]],
-    widths:[7,13,12,12,8,8,10,8,9,9,9,11,5,8,8,8,8,6,11,10,10,40],
-    merges:["A1:V1","A2:C2","A3:C3","A4:C4","A5:C5",`A${pl+2}:V${pl+2}`],freeze:"B9",heights:{1:30,7:30},
+    widths:[7,13,12,12,8,8,10,8,9,9,9,11,5,8,8,8,8,6,11,10,10,14,40],
+    merges:["A1:W1","A2:C2","A3:C3","A4:C4","A5:C5",`A${pl+2}:W${pl+2}`],freeze:"B9",heights:{1:30,7:30},
     validations:[{sqref:`G${P0}:G${pl}`,listLiteral:"int,cor,edge b,edge h"}],condOk:[`T${P0}:T${pl}`],condPos:[`C${P0}:C${pl}`]};
   // ---------- Issues sheet ----------
   const iss=[];
