@@ -110,8 +110,10 @@ td.notes{max-width:340px;overflow:hidden;text-overflow:ellipsis;font-size:12px}
 .card table.eq{width:auto;margin:0 10px 6px;font-size:12px;border-collapse:collapse}
 .card table.eq td{padding:2px 6px 2px 0;border:0;white-space:nowrap;background:none!important}.card table.eq td:first-child{font-weight:600;color:var(--ink2)}
 .card table.eq td:nth-child(2){color:var(--ink2);white-space:normal}
+.card .dedin{width:150px;height:24px;font-size:12px;background:#fff4e5;border-color:#e0a33a}
 .card .verdict{margin:0 10px 10px;padding:6px 8px;border-radius:3px;font-weight:600;font-size:12px}
 .card .verdict.ok{background:var(--okb);color:var(--ok)}.card .verdict.bad{background:var(--badb);color:var(--bad)}
+.dedtag{font-size:11px;background:#fff4e5;color:#9a6200;border-radius:2px;padding:0 4px}
 .pr{font-size:12px}.pr.ok{color:var(--ok)}.pr.bad{color:var(--bad);font-weight:600}
 .card .warn{padding:0 10px 10px;color:var(--bad);font-size:11.5px;line-height:1.4}
 @media (max-width:1100px){.stage{flex-direction:column}.card{width:auto;border-left:0;border-top:1px solid var(--line)}}
@@ -139,7 +141,7 @@ details.method p{margin:6px 0;font-size:11.5px;color:var(--ink2);line-height:1.5
 <body>
 <header class="appbar">
   <div class="mark">CR</div><div class="ttl">Column Reactions</div><div class="sub">SAFE 2012 export × DXF plan</div>
-  <div class="sp"></div><span class="ver" id="ver">v2.2 · 2026-12-05</span><button class="upd" id="btnInstall" hidden>Install as app</button><a class="upd" id="btnUpd" href="https://claude.ai/artifact/Cy2RHQDPPaB21TBh2A8795" target="_blank" rel="noopener" hidden>Update</a><div class="by">Created by Ahmed Elsayed</div>
+  <div class="sp"></div><span class="ver" id="ver">v2.3 · 2026-12-05</span><button class="upd" id="btnInstall" hidden>Install as app</button><a class="upd" id="btnUpd" href="https://claude.ai/artifact/Cy2RHQDPPaB21TBh2A8795" target="_blank" rel="noopener" hidden>Update</a><div class="by">Created by Ahmed Elsayed</div>
 </header>
 
 <div class="toolbar">
@@ -203,9 +205,9 @@ details.method p{margin:6px 0;font-size:11.5px;color:var(--ink2);line-height:1.5
         <label class="fld"><span>fcu (N/mm²)</span><input type="number" id="pFcu" value="30" step="1"></label>
         <label class="fld"><span>γc</span><input type="number" id="pGc" value="1.5" step="0.05"></label>
         <label class="fld"><span>Load factor</span><input type="number" id="pFac" value="1.5" step="0.05"></label>
-        <label class="fld"><span>Deduction (t, working)</span><input type="number" id="pDed" value="0" step="0.1"></label>
+        <input type="hidden" id="pDed" value="0">
         <label class="fld"><span>Upper limit (N/mm²)</span><input type="number" id="pCap" value="1.7" step="0.05"></label>
-        <div class="hint">Qu = factor × (reaction − deduction). d is the toolbar d. With a design workbook open, each column's d, deduction, factor and Case are read from its punching sheet instead.</div>
+        <div class="hint">Qu = factor × (reaction − beam shear). Beam shear is entered per column (in its card) for columns that fail and have beams framing into them. d is the toolbar d.</div>
       </div>
     </div>
     <div class="sec"><h3>Design workbook</h3>
@@ -456,7 +458,7 @@ function orientedBox(p){
 function boxToWorld(ang,u,v){const c=Math.cos(ang),s=Math.sin(ang);return{x:u*c-v*s,y:u*s+v*c};}
 
 /* ================= state ================= */
-const S={fileNames:{},sheets:null,dxf:null,results:[],filter:"all",sel:null,sort:{k:null,dir:1},view:null};
+const S={ded:{},fileNames:{},sheets:null,dxf:null,results:[],filter:"all",sel:null,sort:{k:null,dir:1},view:null};
 const $=id=>document.getElementById(id);
 const LS="colReacTool.v1";
 function saved(){try{return JSON.parse(localStorage.getItem(LS)||"{}");}catch(e){return{};}}
@@ -824,7 +826,7 @@ const COLS=[
   {k:"R",t:"Reaction",c:"n",u:true,f:r=>r.R==null?"—":fmt(r.R,2)},
   {k:"pos",t:"Position",f:r=>posCell(r.pos,r)},
   {k:"pcode",t:"Punching case",c:"c",f:r=>r.punch?`<b>${esc(r.punch.cs)}</b>${r.punch.changed?" *":""}`:r.pcode?`<b>${esc(r.pcode)}</b>`:"—"},
-  {k:"punch",t:"qp / q all",c:"n",f:r=>r.punch?`<span class="pr ${r.punch.ok?"ok":"bad"}">${f3(r.punch.qp)} / ${f3(r.punch.qall)} ${r.punch.ok?"OK":"NOT OK"}</span>`:"—",s:r=>r.punch?r.punch.qp/r.punch.qall:-1},
+  {k:"punch",t:"qp / q all",c:"n",f:r=>r.punch?`<span class="pr ${r.punch.ok?"ok":"bad"}">${f3(r.punch.qp)} / ${f3(r.punch.qall)} ${r.punch.ok?"OK":"NOT OK"}</span>${r.punch.ded?` <span class="dedtag" title="Beam shear deducted">−${f2(r.punch.ded)}</span>`:""}`:"—",s:r=>r.punch?r.punch.qp/r.punch.qall:-1},
   {k:"area",t:"Area (m²)",c:"n",f:r=>fmt(r.area,4)},
   {k:"vol",t:"Volume (m³)",c:"n",f:r=>r.vol==null?"—":fmt(r.vol,3)},
   {k:"pt",t:"SAFE pt",c:"c",f:r=>esc(r.pt||"—")},
@@ -888,6 +890,9 @@ function showInfo(){
     ${r.issues.length?`<div class="warn">${esc(r.issues.join(" · "))}</div>`:""}
     ${punchHtml(r)}`;
   el.hidden=false;
+  const di=el.querySelector("#dedIn");
+  if(di)di.onchange=()=>{const v=parseFloat(di.value);if(isNaN(v)||v<=0)delete S.ded[String(r.name)];else S.ded[String(r.name)]=v;
+    computePunch();renderFilters();renderTable();showInfo();if(S.mode==="3d")render3d();};
   el.querySelector(".x").onclick=()=>{S.sel=null;el.hidden=true;document.querySelectorAll("#tbl tr.sel").forEach(t=>t.classList.remove("sel"));document.querySelectorAll("#plan .col.hl").forEach(e=>e.classList.remove("hl"));const p=$("plan").querySelector("#perim");if(p)p.remove();if(S.mode==="3d")render3d();};
 }
 // critical perimeter of the selected column: cut sides red, others blue dashed
@@ -1285,7 +1290,8 @@ function computePunch(){
     const cs=(w&&w.case)||r.pcode; if(!/^(int|cor|edge b|edge h)$/.test(cs||""))continue;
     const dcm=w&&w.d!=null?w.d:(+$("dEff").value||0)/10; if(!dcm||r.R==null)continue;
     const fcu=w&&w.fcu||+$("pFcu").value, gc=w&&w.gc||+$("pGc").value, cap=w&&w.cap||+$("pCap").value;
-    const factor=w&&w.factor!=null?w.factor:+$("pFac").value, ded=w&&w.factor!=null?w.ded:+$("pDed").value;
+    const factor=w&&w.factor!=null?w.factor:+$("pFac").value;
+    const own=S.ded[String(r.name)]; const ded=own!=null?own:(w&&w.factor!=null?w.ded:0);
     const B=Math.round(r.B*1000)/10, H=Math.round(r.L*1000)/10; // cm: B short, H long
     const Qu=factor*(r.R-ded);
     const L=cs==="int"||cs==="edge b"?B+dcm:B+dcm/2, T=cs==="int"||cs==="edge h"?H+dcm:H+dcm/2;
@@ -1307,6 +1313,7 @@ function punchHtml(r){
   const line=(a,b,c)=>`<tr><td>${a}</td><td>${b}</td><td class="n">${c}</td></tr>`;
   return `<div class="ph">Punching — case <b>${esc(P.cs)}</b>${P.src==="workbook"?` <span class="srcw">from ${esc(S.punchSrc)} row ${P.row}</span>`:""}</div>
   <table class="eq">
+    <tr><td>Beam&nbsp;shear</td><td colspan="2"><input type="number" class="dedin" id="dedIn" step="0.1" min="0" value="${P.ded?+P.ded.toFixed(3):""}" placeholder="0 — enter only if this column fails"> ${u}</td></tr>
     ${line("Qu",P.ded?`${f2(P.factor)} × (${f2(r.R)} − ${f2(P.ded)})`:`${f2(P.factor)} × ${f2(r.R)}`,`${f2(P.Qu)} ${u}`)}
     ${line("d","",`${f2(P.dcm)} cm`)}
     ${line("L",Lf,`${f2(P.L)} cm`)}
@@ -1500,12 +1507,12 @@ $("btnExport").addEventListener("click",()=>{
   const dDef=(+$("dEff").value||0)/10, dedDef=+$("pDed").value||0;
   const prow=pr.map((r,i)=>{const n=P0+i,alt=i%2===1,P=r.punch;
     const cs=P?P.cs:(/^(int|cor|edge b|edge h)$/.test(r.pcode)?r.pcode:"");
-    const d=P?P.dcm:dDef, ded=P?P.ded:dedDef;
+    const d=P?P.dcm:dDef, ded=P?P.ded:0;
     const T=alt?"tA":"t",N2=alt?"n2A":"n2",N3=alt?"n3A":"n3";
     const fx=(f,v,st)=>({f,v,s:st});
     return [{v:r.name||"?",s:alt?"bA":"b"},
       fx(`IFERROR(IF(INDEX(Columns!$I$${R0}:$I$${last},MATCH(A${n}&"",Columns!$C$${R0}:$C$${last},0))="","",INDEX(Columns!$I$${R0}:$I$${last},MATCH(A${n}&"",Columns!$C$${R0}:$C$${last},0))),"")`,r.R??"",N2),
-      {v:+(+ded).toFixed(3),s:"inpN"},
+      {v:ded?+(+ded).toFixed(3):0,s:"inpN"},
       fx(`IF(B${n}="","",$D$5*(B${n}-C${n}))`,P?+P.Qu.toFixed(3):"",N2),
       {v:Math.round(r.B*1000)/10,s:alt?"iA":"i"},{v:Math.round(r.L*1000)/10,s:alt?"iA":"i"},
       {v:cs,s:"inp"},{v:+(+d).toFixed(2),s:"inpN"},
@@ -1530,12 +1537,12 @@ $("btnExport").addEventListener("click",()=>{
       [{v:"Upper limit q (N/mm²)",s:"k"},null,null,{v:+$("pCap").value||1.7,s:"inpN"}],
       [{v:"Load factor",s:"k"},null,null,{v:+$("pFac").value||1.5,s:"inpN"},{f:`"Reactions: load case "&${LC}&"${U}"`,v:`Reactions: load case ${X.combo}${U}`,s:"hintC"}],
       [],
-      ["No.","Reaction"+U,"Deduction (t)","Qu"+U,"B (cm)","H (cm)","Case","d (cm)","L (cm)","T (cm)","p (cm)","Ap (cm²)","α","qcu1","qcu2","qcu3","q all","β","qp (N/mm²)","Check","qp / q all","Position"].map(h=>({v:h,s:"h"})),
-      [{v:"",s:"sub"},{v:"working",s:"sub"},{v:"working",s:"sub"},{v:"= factor × (R − ded.)",s:"sub"},{v:"short side",s:"sub"},{v:"long side",s:"sub"},{v:"int / cor / edge b / edge h",s:"sub"}],
+      ["No.","Reaction"+U,"Beam shear (t)","Qu"+U,"B (cm)","H (cm)","Case","d (cm)","L (cm)","T (cm)","p (cm)","Ap (cm²)","α","qcu1","qcu2","qcu3","q all","β","qp (N/mm²)","Check","qp / q all","Position"].map(h=>({v:h,s:"h"})),
+      [{v:"",s:"sub"},{v:"working",s:"sub"},{v:"only where it fails",s:"sub"},{v:"= factor × (R − ded.)",s:"sub"},{v:"short side",s:"sub"},{v:"long side",s:"sub"},{v:"int / cor / edge b / edge h",s:"sub"}],
       ...prow,[],[{v:"Created by Ahmed Elsayed",s:"credit"}]],
     widths:[7,13,12,12,8,8,10,8,9,9,9,11,5,8,8,8,8,6,11,10,10,40],
     merges:["A1:V1","A2:C2","A3:C3","A4:C4","A5:C5",`A${pl+2}:V${pl+2}`],freeze:"B9",heights:{1:30,7:30},
-    validations:[{sqref:`G${P0}:G${pl}`,listLiteral:"int,cor,edge b,edge h"}],condOk:[`T${P0}:T${pl}`]};
+    validations:[{sqref:`G${P0}:G${pl}`,listLiteral:"int,cor,edge b,edge h"}],condOk:[`T${P0}:T${pl}`],condPos:[`C${P0}:C${pl}`]};
   // ---------- Issues sheet ----------
   const iss=[];
   for(const r of rowsSorted) for(const t of r.issues) iss.push(["Column "+(r.name||"(no name)"),t]);
@@ -1602,7 +1609,7 @@ const XS=(()=>{ // style registry
   const xfs=['<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'];
   names.forEach((n,i)=>{const [fo,fi,bo,nf,h,v,w,unlocked]=def[n];idx[n]=i+1;
     xfs.push(`<xf numFmtId="${nf}" fontId="${fo}" fillId="${fi}" borderId="${bo}" xfId="0" applyFont="1" applyFill="1" applyBorder="1"${nf?' applyNumberFormat="1"':""} applyAlignment="1"${unlocked?' applyProtection="1"':""}><alignment horizontal="${h}" vertical="${v}"${w?' wrapText="1"':""}/>${unlocked?'<protection locked="0"/>':""}</xf>`);});
-  const xml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${numFmts}<fonts count="${fonts.length}">${fonts.join("")}</fonts><fills count="${fills.length}">${fills.join("")}</fills><borders count="${borders.length}">${borders.join("")}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${xfs.length}">${xfs.join("")}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles><dxfs count="2"><dxf><font><b/><color rgb="FFA4161A"/></font><fill><patternFill patternType="solid"><bgColor rgb="FFFFD9D9"/></patternFill></fill></dxf><dxf><font><b/><color rgb="FF0B6B2E"/></font><fill><patternFill patternType="solid"><bgColor rgb="FFD8F3DC"/></patternFill></fill></dxf></dxfs></styleSheet>`;
+  const xml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${numFmts}<fonts count="${fonts.length}">${fonts.join("")}</fonts><fills count="${fills.length}">${fills.join("")}</fills><borders count="${borders.length}">${borders.join("")}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${xfs.length}">${xfs.join("")}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles><dxfs count="3"><dxf><font><b/><color rgb="FFA4161A"/></font><fill><patternFill patternType="solid"><bgColor rgb="FFFFD9D9"/></patternFill></fill></dxf><dxf><font><b/><color rgb="FF0B6B2E"/></font><fill><patternFill patternType="solid"><bgColor rgb="FFD8F3DC"/></patternFill></fill></dxf><dxf><font><b/><color rgb="FF8A5A00"/></font><fill><patternFill patternType="solid"><bgColor rgb="FFFFC98A"/></patternFill></fill></dxf></dxfs></styleSheet>`;
   return {xml,idx};
 })();
 function xlsxParts(sheets){
@@ -1627,7 +1634,8 @@ function xlsxParts(sheets){
     const fr=s.freeze?(()=>{const m=/([A-Z]+)(\d+)/.exec(s.freeze);const ys=+m[2]-1;return `<pane ySplit="${ys}" topLeftCell="${s.freeze}" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="${s.freeze}" sqref="${s.freeze}"/>`;})():"";
     const cols=s.widths?`<cols>${s.widths.map((w,j)=>`<col min="${j+1}" max="${j+1}" width="${w}" customWidth="1"/>`).join("")}</cols>`:"";
     const af=`<sheetProtection sheet="1" objects="1" scenarios="1" formatColumns="0" formatRows="0" sort="0" autoFilter="0"/>`+(s.filter?`<autoFilter ref="${s.filter}"/>`:"");
-    const cf=(s.condOk||[]).map((ref,i)=>`<conditionalFormatting sqref="${ref}"><cfRule type="cellIs" dxfId="0" priority="${2*i+1}" operator="equal"><formula>"NOT OK"</formula></cfRule><cfRule type="cellIs" dxfId="1" priority="${2*i+2}" operator="equal"><formula>"OK"</formula></cfRule></conditionalFormatting>`).join("");
+    const cfPos=(s.condPos||[]).map((ref,i)=>`<conditionalFormatting sqref="${ref}"><cfRule type="cellIs" dxfId="2" priority="${100+i}" operator="greaterThan"><formula>0</formula></cfRule></conditionalFormatting>`).join("");
+    const cf=cfPos+(s.condOk||[]).map((ref,i)=>`<conditionalFormatting sqref="${ref}"><cfRule type="cellIs" dxfId="0" priority="${2*i+1}" operator="equal"><formula>"NOT OK"</formula></cfRule><cfRule type="cellIs" dxfId="1" priority="${2*i+2}" operator="equal"><formula>"OK"</formula></cfRule></conditionalFormatting>`).join("");
     const mg=(s.merges&&s.merges.length?`<mergeCells count="${s.merges.length}">${s.merges.map(m=>`<mergeCell ref="${m}"/>`).join("")}</mergeCells>`:"")+cf+
       (s.validations&&s.validations.length?`<dataValidations count="${s.validations.length}">${s.validations.map(v=>v.listLiteral?`<dataValidation type="list" allowBlank="1" showErrorMessage="1" sqref="${v.sqref}"><formula1>"${x(v.listLiteral)}"</formula1></dataValidation>`:v.list?`<dataValidation type="list" allowBlank="1" showInputMessage="1" showErrorMessage="1" sqref="${v.sqref}"><formula1>${x(v.list)}</formula1></dataValidation>`:`<dataValidation type="decimal" operator="greaterThan" allowBlank="1" showErrorMessage="1" errorTitle="Floor height" error="Enter a positive number in metres." sqref="${v.sqref}"><formula1>0</formula1></dataValidation>`).join("")}</dataValidations>`:"");
     files.push({name:`xl/worksheets/sheet${i+1}.xml`,data:enc.encode(`${T}<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0" showGridLines="0">${fr}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="18" customHeight="1"/>${cols}<sheetData>${body}</sheetData>${af}${mg}<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`)});
