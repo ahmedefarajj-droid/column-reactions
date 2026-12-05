@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Column Reactions — SAFE × DXF</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": []}</script>
+<style>
+:root{
+  --bg:#e9ecf0;--panel:#ffffff;--ink:#1f2933;--ink2:#52606d;--mut:#7b8794;--line:#d3d8de;--line2:#e6e9ed;
+  --head:#1f2933;--acc:#0b63b6;--acc2:#e7f0f9;
+  --ok:#2f7d32;--okb:#e6f2e7;--rev:#9a6200;--revb:#fdf1d8;--bad:#b3261e;--badb:#fbe4e2;
+  --int:#e8f0fb;--edg:#fff3e3;--cor:#fbe8ef;--sel:#fff4d6;
+  --mono:"Consolas","SFMono-Regular",Menlo,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;font:13px/1.4 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
+/* app bar */
+.appbar{height:42px;flex:none;display:flex;align-items:center;gap:12px;padding:0 14px;background:var(--head);color:#e4e7eb}
+.appbar .mark{width:22px;height:22px;border:2px solid #9aa5b1;display:grid;place-items:center;font:700 10px/1 var(--mono);color:#e4e7eb;letter-spacing:-.5px}
+.appbar .ttl{font-weight:600;font-size:14px;color:#fff}
+.appbar .sub{color:#9aa5b1;font-size:12px;padding-left:12px;border-left:1px solid #3e4c59}
+.appbar .sp{flex:1}
+.appbar .by{color:#9aa5b1;font-size:12px}
+.appbar .ver{color:#9aa5b1;font-size:11.5px;font-family:var(--mono)}
+.appbar .upd{color:#fff;background:var(--acc);border:0;border-radius:3px;padding:3px 10px;font:12px "Segoe UI",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.appbar .upd:hover{background:#09559c}
+@media (max-width:600px){.appbar .ver,.appbar .by{display:none}}
+/* toolbar */
+.toolbar{flex:none;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 10px;background:#f7f8fa;border-bottom:1px solid var(--line)}
+.tb-sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+.tb-group{display:flex;align-items:center;gap:6px}
+.tb-group label{font-size:12px;color:var(--ink2)}
+.btn{font:inherit;font-size:12.5px;height:28px;padding:0 12px;border:1px solid #b9c0c8;background:#fff;color:var(--ink);border-radius:3px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{background:#f1f3f5}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.primary:hover{background:#09559c}
+.btn:disabled{opacity:.45;cursor:default}
+.file{position:relative;overflow:hidden}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.file .fn{max-width:190px;overflow:hidden;text-overflow:ellipsis;color:var(--mut)}
+.file.loaded{border-color:#7fa7cf}.file.loaded .fn{color:var(--ink)}
+select,input[type=number],input[type=text]{font:inherit;font-size:12.5px;height:26px;padding:0 6px;border:1px solid #b9c0c8;border-radius:3px;background:#fff;color:var(--ink);width:100%}
+.toolbar select{width:auto;min-width:150px}.toolbar input[type=number]{width:72px}
+select:focus,input:focus{outline:2px solid #9cc3ea;outline-offset:-1px}
+/* layout */
+.body{flex:1;min-height:0;display:grid;grid-template-columns:292px minmax(0,1fr)}
+.side{border-right:1px solid var(--line);background:var(--panel);overflow:auto}
+.sec{border-bottom:1px solid var(--line2)}
+.sec>h3{margin:0;padding:9px 12px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);background:#f7f8fa;border-bottom:1px solid var(--line2)}
+.sec .in{padding:8px 12px 12px;display:grid;gap:7px}
+.fld{display:grid;grid-template-columns:118px minmax(0,1fr);align-items:center;gap:8px}
+.fld>span{font-size:12px;color:var(--ink2)}
+.hint{font-size:11.5px;color:var(--mut);line-height:1.45}
+.hint.warn{color:var(--rev)}
+.empty{padding:10px 12px;color:var(--mut);font-size:12px}
+.main{min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.kpis{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;background:var(--panel);border-bottom:1px solid var(--line)}
+.kpi{padding:7px 16px;border-right:1px solid var(--line2);cursor:pointer;min-width:96px}
+.kpi:hover{background:#f7f8fa}
+.kpi.on{box-shadow:inset 0 -2px 0 var(--acc)}
+.kpi .v{font:600 18px/1.2 var(--mono)}.kpi .l{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.kpi.ok .v{color:var(--ok)}.kpi.rev .v{color:var(--rev)}.kpi.bad .v{color:var(--bad)}
+.kpi.static{cursor:default}.kpi.static:hover{background:none}
+.panes{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.pane{min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--panel)}
+.pane+.pane{border-left:1px solid var(--line)}
+.pane-h{flex:none;height:30px;display:flex;align-items:center;gap:8px;padding:0 10px;border-bottom:1px solid var(--line2);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.pane-h .sp{flex:1}.pane-h .note{font-weight:400;text-transform:none;letter-spacing:0;color:var(--mut)}
+.tablewrap{flex:1;min-height:0;overflow:auto}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums}
+th,td{padding:5px 8px;border-bottom:1px solid var(--line2);white-space:nowrap;text-align:left}
+th{position:sticky;top:0;z-index:1;background:#f4f6f8;border-bottom:1px solid var(--line);font-size:11px;font-weight:600;color:var(--ink2);cursor:pointer;user-select:none}
+th:hover{color:var(--ink)}
+td.n,th.n{text-align:right}td.c,th.c{text-align:center}
+tbody tr:nth-child(even) td{background:#fafbfc}
+tbody tr:hover td{background:#f0f5fb}
+tbody tr.sel td{background:var(--sel)}
+.st{display:inline-block;min-width:68px;text-align:center;padding:1px 6px;border-radius:2px;font-size:11px;font-weight:600}
+.st.ok{color:var(--ok);background:var(--okb)}.st.rev{color:var(--rev);background:var(--revb)}.st.bad{color:var(--bad);background:var(--badb)}
+.pos{display:inline-block;min-width:62px;text-align:center;padding:1px 6px;border-radius:2px;font-size:11.5px}
+.pdir{margin-left:6px;font-size:11.5px;color:var(--ink2)}
+.pos.Interior{background:var(--int)}.pos.Edge{background:var(--edg)}.pos.Corner{background:var(--cor)}
+.issues{color:var(--bad)}.info{color:var(--mut)}
+td.notes{max-width:340px;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+#plan,#v3d{flex:1;min-height:0;width:100%;display:block;background:#fbfbfc;touch-action:none;cursor:grab}
+#v3d{background:linear-gradient(#f4f6f9,#e3e7ec)}
+#plan[hidden],#v3d[hidden]{display:none}
+.seg{display:inline-flex;border:1px solid #b9c0c8;border-radius:3px;overflow:hidden}
+.seg button{font:600 11px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:.04em;padding:4px 10px;border:0;background:#fff;color:var(--ink2);cursor:pointer}
+.seg button+button{border-left:1px solid #b9c0c8}.seg button.on{background:var(--acc);color:#fff}
+#plan:active{cursor:grabbing}
+.pane.view{position:relative}
+.stage{flex:1;min-height:0;display:flex}
+.draw{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
+.card{flex:none;width:340px;overflow:auto;background:#fff;border-left:1px solid var(--line);font-size:12.5px}
+.card .ch{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line2)}
+.card .ch b{font-size:15px}.card .ch .sp{flex:1}
+.card .x{border:0;background:none;font-size:16px;line-height:1;cursor:pointer;color:var(--mut);padding:2px 4px}
+.card .big{padding:8px 10px 4px;font:600 22px/1.1 var(--mono)}.card .big small{font:400 11px "Segoe UI",sans-serif;color:var(--mut);margin-left:4px}
+.card dl{display:grid;grid-template-columns:96px 1fr;gap:3px 8px;margin:0;padding:6px 10px 10px}
+.card dt{color:var(--mut)}.card dd{margin:0}
+.card .ph{padding:8px 10px 4px;border-top:1px solid var(--line2);font-weight:600;font-size:12px}
+.card .srcw{font-weight:400;color:var(--mut);font-size:11px}
+.card table.eq{width:auto;margin:0 10px 6px;font-size:12px;border-collapse:collapse}
+.card table.eq td{padding:2px 6px 2px 0;border:0;white-space:nowrap;background:none!important}.card table.eq td:first-child{font-weight:600;color:var(--ink2)}
+.card table.eq td:nth-child(2){color:var(--ink2);white-space:normal}
+.card .verdict{margin:0 10px 10px;padding:6px 8px;border-radius:3px;font-weight:600;font-size:12px}
+.card .verdict.ok{background:var(--okb);color:var(--ok)}.card .verdict.bad{background:var(--badb);color:var(--bad)}
+.pr{font-size:12px}.pr.ok{color:var(--ok)}.pr.bad{color:var(--bad);font-weight:600}
+.card .warn{padding:0 10px 10px;color:var(--bad);font-size:11.5px;line-height:1.4}
+@media (max-width:1100px){.stage{flex-direction:column}.card{width:auto;border-left:0;border-top:1px solid var(--line)}}
+.modal{position:fixed;inset:0;background:rgba(31,41,51,.35);display:grid;place-items:center;z-index:50;padding:12px}
+.mbox{background:#fff;border-radius:4px;width:min(720px,100%);max-height:86vh;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.mh,.mf{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line2)}.mf{border-top:1px solid var(--line2);border-bottom:0;justify-content:flex-end}
+.mh .sp{flex:1}.mh .x{border:0;background:none;font-size:18px;cursor:pointer;color:var(--mut)}
+.mb{padding:10px 14px;overflow:auto;font-size:12.5px}.mb table{font-size:12px}.mb h4{margin:12px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2)}
+.legend{flex:none;display:flex;gap:14px;flex-wrap:wrap;padding:6px 10px;border-top:1px solid var(--line2);font-size:11.5px;color:var(--ink2)}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px;border:1px solid #2a3444}
+.placeholder{flex:1;display:grid;place-items:center;color:var(--mut);font-size:12.5px;text-align:center;padding:24px}
+.statusbar{flex:none;height:24px;display:flex;align-items:center;gap:14px;padding:0 10px;background:#f7f8fa;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink2);overflow:hidden;white-space:nowrap}
+.statusbar .sp{flex:1}
+details.method summary{cursor:pointer;color:var(--ink2);font-size:12px}
+details.method p{margin:6px 0;font-size:11.5px;color:var(--ink2);line-height:1.5}
+@media (max-width:1100px){.body{grid-template-columns:1fr}.main{order:-1}.side{border-right:0;border-bottom:1px solid var(--line);max-height:none}.panes{grid-template-columns:1fr}.pane+.pane{border-left:0;border-top:1px solid var(--line)}#plan,#v3d{height:60vh;flex:none}.tablewrap{max-height:60vh}body{height:auto}.body,.main{min-height:auto}}
+@media (max-width:600px){.fld{grid-template-columns:110px minmax(0,1fr)}.toolbar .tb-group{flex:1 1 45%}.toolbar select,.toolbar input[type=number]{flex:1;min-width:0;width:auto}.file{max-width:100%}.file .fn{max-width:140px}.kpi{flex:1 1 30%;border-bottom:1px solid var(--line2)}.appbar .sub{display:none}.kpi{min-width:0;padding:6px 10px;flex:1 1 30%}.kpi .v{font-size:15px}.toolbar select{min-width:120px}}
+</style>
+</head>
+<body>
+<header class="appbar">
+  <div class="mark">CR</div><div class="ttl">Column Reactions</div><div class="sub">SAFE 2012 export × DXF plan</div>
+  <div class="sp"></div><span class="ver" id="ver">v1.8 · 2026-12-05</span><button class="upd" id="btnInstall" hidden>Install as app</button><a class="upd" id="btnUpd" href="https://claude.ai/artifact/Cy2RHQDPPaB21TBh2A8795" target="_blank" rel="noopener" hidden>Update</a><div class="by">Created by Ahmed Elsayed</div>
+</header>
+
+<div class="toolbar">
+  <label class="btn file" id="fbX">SAFE export <span class="fn" id="fnX">.xlsx</span><input type="file" id="fXlsx" accept=".xlsx"></label>
+  <label class="btn file" id="fbD">Plan <span class="fn" id="fnD">.dxf</span><input type="file" id="fDxf" accept=".dxf"></label>
+  <div class="tb-sep"></div>
+  <div class="tb-group"><label for="combo">Load case</label><select id="combo"></select></div>
+  <div class="tb-group"><label for="dEff">d (mm)</label><input type="number" id="dEff" min="0" placeholder="—"></div>
+  <div class="tb-group"><label for="hFloor">Height (m)</label><input type="number" id="hFloor" min="0" step="0.05" placeholder="—"></div>
+  <div class="tb-sep"></div>
+  <button class="btn primary" id="btnRun">Run</button>
+  <button class="btn" id="btnExport" disabled>Export to Excel</button>
+</div>
+
+<div class="body">
+  <aside class="side">
+    <div class="sec"><h3>SAFE tables</h3>
+      <div class="empty" id="mapEmpty">Open a SAFE export to map its tables.</div>
+      <div class="in" id="mapCard" hidden>
+        <label class="fld"><span>Coordinates</span><select id="mCoordSheet"></select></label>
+        <label class="fld"><span>Point</span><select id="mCoordPt"></select></label>
+        <label class="fld"><span>X</span><select id="mCoordX"></select></label>
+        <label class="fld"><span>Y</span><select id="mCoordY"></select></label>
+        <label class="fld"><span>Reactions</span><select id="mReacSheet"></select></label>
+        <label class="fld"><span>Point</span><select id="mReacPt"></select></label>
+        <label class="fld"><span>Load case</span><select id="mReacCase"></select></label>
+        <label class="fld"><span>Fz</span><select id="mReacFz"></select></label>
+      </div>
+    </div>
+    <div class="sec"><h3>DXF layers</h3>
+      <div class="empty" id="dxfEmpty">Open a DXF plan to pick its layers.</div>
+      <div class="in" id="dxfCard" hidden>
+        <label class="fld"><span>Columns / walls</span><select id="lCol"></select></label>
+        <label class="fld"><span>Column names</span><select id="lName"></select></label>
+        <label class="fld"><span>Slab outline</span><select id="lSlab"></select></label>
+        <label class="fld"><span>Openings</span><select id="lOpen"></select></label>
+        <label class="fld"><span>Grid lines</span><select id="lGrid"></select></label>
+        <label class="fld"><span>Grid labels</span><select id="lGridTxt"></select></label>
+        <div class="hint">Closed shapes inside the slab outline on the slab layer are read as openings, unless a column sits inside them.</div>
+      </div>
+    </div>
+    <div class="sec"><h3>Units &amp; alignment</h3>
+      <div class="in">
+        <label class="fld"><span>DXF units</span><select id="uDxf"><option value="0.001">mm</option><option value="0.01">cm</option><option value="1">m</option></select></label>
+        <label class="fld"><span>SAFE units</span><select id="uSafe"><option value="1">m</option><option value="0.01">cm</option><option value="0.001">mm</option></select></label>
+        <label class="fld"><span>Offset X (m)</span><input type="number" id="dx" value="0" step="0.001"></label>
+        <label class="fld"><span>Offset Y (m)</span><input type="number" id="dy" value="0" step="0.001"></label>
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" id="btnAlign">Auto-align origin</button><button class="btn" id="btnReset" title="Forget saved choices and detect everything again">Reset settings</button></div>
+        <div class="hint" id="alignHint"></div><div class="hint" id="unitHint"></div>
+      </div>
+    </div>
+    <div class="sec"><h3>Matching</h3>
+      <div class="in">
+        <label class="fld"><span>Point tolerance (mm)</span><input type="number" id="tol" value="1" min="0" step="0.5"></label>
+        <label class="fld"><span>Name search (mm)</span><input type="number" id="nameDist" value="1000" min="0" step="50"></label>
+        <div class="hint">A column is linked to a SAFE point only if its centroid lies within the tolerance. Name search 0 = name must be inside the outline.</div>
+      </div>
+    </div>
+    <div class="sec"><h3>Punching (ECP 203)</h3>
+      <div class="in">
+        <label class="fld"><span>fcu (N/mm²)</span><input type="number" id="pFcu" value="30" step="1"></label>
+        <label class="fld"><span>γc</span><input type="number" id="pGc" value="1.5" step="0.05"></label>
+        <label class="fld"><span>Load factor</span><input type="number" id="pFac" value="1.5" step="0.05"></label>
+        <label class="fld"><span>Deduction (t, working)</span><input type="number" id="pDed" value="0" step="0.1"></label>
+        <label class="fld"><span>Upper limit (N/mm²)</span><input type="number" id="pCap" value="1.7" step="0.05"></label>
+        <div class="hint">Qu = factor × (reaction − deduction). d is the toolbar d. With a design workbook open, each column's d, deduction, factor and Case are read from its punching sheet instead.</div>
+      </div>
+    </div>
+    <div class="sec"><h3>Design workbook</h3>
+      <div class="in">
+        <label class="btn file" id="fbW">Open design workbook <span class="fn" id="fnW">.xlsx</span><input type="file" id="fWb" accept=".xlsx"></label>
+        <label class="fld"><span>Floor</span><select id="wFloor" disabled></select></label>
+        <div><button class="btn primary" id="btnFill" disabled>Fill workbook</button></div>
+        <div class="hint" id="wHint">Open your design workbook after Run: it is filled straight away (reactions, Col Model, B/H, punching Case) and you download the filled copy. Formula cells, d and deductions are never touched.</div>
+      </div>
+    </div>
+    <div class="sec"><h3>Method</h3>
+      <div class="in">
+        <details class="method"><summary>Rules and references</summary>
+          <p><b>Matching.</b> Name → nearest outline within the search distance; ambiguous names are flagged. Outline centroid → SAFE point within tolerance; no nearest-point fallback.</p>
+          <p><b>Type.</b> Wall if t &gt; 5b, else column; wall thickness ≥ 120 mm (El-Behairy, ECP 2001, pp. 231/245/248).</p>
+          <p><b>Interior / Edge / Corner.</b> Critical perimeter at d/2 from the column face (ECP 203). Sides cut by the slab edge or an opening: 0 = interior, 1 = edge, 2 adjacent = corner, otherwise review.</p>
+          <p><b>Grid.</b> Labels read from the drawing when label and line counts match; otherwise numbered top→bottom, lettered right→left.</p>
+          <p>References are ECP 2001-based; the check against ECP 203-2020 is pending.</p>
+        </details>
+      </div>
+    </div>
+  </aside>
+
+  <section class="main">
+    <div class="kpis" id="filters"></div>
+    <div class="panes" id="work">
+      <div class="pane">
+        <div class="pane-h">Schedule<span class="sp"></span><span class="note" id="tblNote"></span></div>
+        <div class="tablewrap"><table id="tbl"><thead></thead><tbody></tbody></table>
+          <div class="placeholder" id="tblEmpty">Open both files, set the load case, then Run.</div></div>
+      </div>
+      <div class="pane view">
+        <div class="pane-h"><span class="seg"><button class="on" data-v="plan">Plan</button><button data-v="3d">3D</button></span><span class="sp"></span><span class="note" id="viewNote">Drag pan · Wheel zoom · Double-click fit</span></div>
+        <div class="stage"><div class="draw"><svg id="plan" xmlns="http://www.w3.org/2000/svg"></svg>
+        <svg id="v3d" xmlns="http://www.w3.org/2000/svg" hidden></svg></div>
+        <div class="card" id="info" hidden></div></div>
+        <div class="legend"><span><i style="background:#5b6b84"></i>Matched</span><span><i style="background:#e0a33a"></i>Review</span><span><i style="background:#d9534f"></i>Unmatched</span><span><i style="background:#ff7a00"></i>Selected</span><span><i style="background:#fff;border-style:dashed"></i>Inner shape (not opening)</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="modal" id="fillDlg" hidden><div class="mbox"><div class="mh"><b>Design workbook filled</b><span class="sp"></span><button class="x" id="fillX">×</button></div><div class="mb" id="fillBody"></div><div class="mf"><button class="btn primary" id="fillSave">Download filled workbook</button></div></div></div>
+<footer class="statusbar"><span id="loadStatus">No files loaded.</span><span class="sp"></span><span id="runStatus"></span></footer>
+<script>
+"use strict";
+/* ================= ZIP (read & write) ================= */
+async function inflateRaw(u8){
+  const ds=new DecompressionStream("deflate-raw");
+  const out=new Response(new Blob([u8]).stream().pipeThrough(ds));
+  return new Uint8Array(await out.arrayBuffer());
+}
+async function unzip(buf){
+  const u8=new Uint8Array(buf), dv=new DataView(buf);
+  let eocd=-1;
+  for(let i=u8.length-22;i>=Math.max(0,u8.length-65558);i--){ if(dv.getUint32(i,true)===0x06054b50){eocd=i;break;} }
+  if(eocd<0) throw new Error("not a valid .xlsx (zip) file");
+  const n=dv.getUint16(eocd+10,true); let p=dv.getUint32(eocd+16,true);
+  const files={}, dec=new TextDecoder();
+  for(let k=0;k<n;k++){
+    const method=dv.getUint16(p+10,true), csize=dv.getUint32(p+20,true);
+    const nl=dv.getUint16(p+28,true), el=dv.getUint16(p+30,true), cl=dv.getUint16(p+32,true);
+    const lho=dv.getUint32(p+42,true);
+    const name=dec.decode(u8.subarray(p+46,p+46+nl));
+    const lnl=dv.getUint16(lho+26,true), lel=dv.getUint16(lho+28,true);
+    const data=u8.subarray(lho+30+lnl+lel, lho+30+lnl+lel+csize);
+    files[name]= method===0 ? data : (method===8 ? await inflateRaw(data) : null);
+    p+=46+nl+el+cl;
+  }
+  return files;
+}
+const CRC_T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(u8){let c=0xFFFFFFFF;for(let i=0;i<u8.length;i++)c=CRC_T[(c^u8[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+function zipStore(entries){ // [{name, data:Uint8Array}]
+  const enc=new TextEncoder(); const parts=[]; const central=[]; let off=0;
+  for(const e of entries){
+    const nm=enc.encode(e.name), d=e.data, crc=crc32(d);
+    const lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(8,0,true);
+    lh.setUint32(14,crc,true);lh.setUint32(18,d.length,true);lh.setUint32(22,d.length,true);lh.setUint16(26,nm.length,true);
+    parts.push(new Uint8Array(lh.buffer),nm,d);
+    const ch=new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);
+    ch.setUint32(16,crc,true);ch.setUint32(20,d.length,true);ch.setUint32(24,d.length,true);ch.setUint16(28,nm.length,true);ch.setUint32(42,off,true);
+    central.push(new Uint8Array(ch.buffer),nm);
+    off+=30+nm.length+d.length;
+  }
+  const csize=central.reduce((s,a)=>s+a.length,0);
+  const end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);end.setUint16(8,entries.length,true);end.setUint16(10,entries.length,true);
+  end.setUint32(12,csize,true);end.setUint32(16,off,true);
+  return new Blob([...parts,...central,new Uint8Array(end.buffer)],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+}
+
+/* ================= XLSX read ================= */
+function colIdx(ref){let m=/^([A-Z]+)/.exec(ref)[1],n=0;for(const ch of m)n=n*26+ch.charCodeAt(0)-64;return n-1;}
+async function readXlsx(buf){
+  const f=await unzip(buf), dec=new TextDecoder(), dp=new DOMParser();
+  const xml=p=>f[p]?dp.parseFromString(dec.decode(f[p]),"application/xml"):null;
+  const ss=[]; const sx=xml("xl/sharedStrings.xml");
+  if(sx) for(const si of sx.getElementsByTagName("si")) ss.push([...si.getElementsByTagName("t")].map(t=>t.textContent).join(""));
+  const wb=xml("xl/workbook.xml"), rels=xml("xl/_rels/workbook.xml.rels");
+  const relMap={}; for(const r of rels.getElementsByTagName("Relationship")) relMap[r.getAttribute("Id")]=r.getAttribute("Target");
+  const sheets=[];
+  for(const s of wb.getElementsByTagName("sheet")){
+    const rid=s.getAttribute("r:id")||s.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships","id");
+    let tgt=relMap[rid]; if(!tgt) continue; tgt=tgt.replace(/^\//,""); if(!tgt.startsWith("xl/")) tgt="xl/"+tgt;
+    const sh=xml(tgt); if(!sh) continue;
+    const rows=[];
+    for(const r of sh.getElementsByTagName("row")){
+      const ri=+r.getAttribute("r")-1, row=[];
+      for(const c of r.getElementsByTagName("c")){
+        const t=c.getAttribute("t"), v=c.getElementsByTagName("v")[0];
+        let val=null;
+        if(t==="s") val=ss[+v.textContent];
+        else if(t==="inlineStr") val=[...c.getElementsByTagName("t")].map(x=>x.textContent).join("");
+        else if(t==="str"||t==="b") val=v?v.textContent:null;
+        else if(v){const num=Number(v.textContent);val=isNaN(num)?v.textContent:num;}
+        row[colIdx(c.getAttribute("r"))]=val;
+      }
+      rows[ri]=row;
+    }
+    sheets.push({name:s.getAttribute("name"),rows:Array.from(rows,r=>r||[])});
+  }
+  return sheets;
+}
+// header row = first row (of first 6) with >=2 non-numeric text cells; units row skipped if next row has no numbers
+function tableOf(sheet){
+  const R=sheet.rows; let h=-1;
+  for(let i=0;i<Math.min(6,R.length);i++){
+    const txt=(R[i]||[]).filter(v=>typeof v==="string"&&v.trim()).length;
+    if(txt>=2){h=i;break;}
+  }
+  if(h<0) return {headers:[],data:[]};
+  const headers=(R[h]||[]).map((v,i)=>v==null?`Col${i+1}`:String(v).trim());
+  let start=h+1;
+  const nx=R[start]||[]; if(nx.length && !nx.some(v=>typeof v==="number")) start++; // units row
+  const units=start>h+1?(R[h+1]||[]).map(v=>v==null?"":String(v)):[];
+  const data=R.slice(start).filter(r=>r&&r.some(v=>v!=null&&v!==""));
+  return {headers,data,units};
+}
+
+/* ================= DXF parse ================= */
+function parseDxf(text){
+  const L=text.split(/\r?\n/); const pairs=[];
+  for(let i=0;i+1<L.length;i+=2) pairs.push([parseInt(L[i].trim(),10),L[i+1].replace(/\s+$/,"")]);
+  // split into sections -> raw entity lists
+  const ents=[]; const blocks={}; let sec=null, i=0, curBlk=null;
+  while(i<pairs.length){
+    const [c,v]=pairs[i];
+    if(c===0&&v==="SECTION"){sec=pairs[i+1]?pairs[i+1][1].trim():null;i+=2;continue;}
+    if(c===0&&v==="ENDSEC"){sec=null;i++;continue;}
+    if((sec==="ENTITIES"||sec==="BLOCKS")&&c===0){
+      const e={type:v.trim(),g:[]}; i++;
+      while(i<pairs.length&&pairs[i][0]!==0){e.g.push(pairs[i]);i++;}
+      if(sec==="BLOCKS"){
+        if(e.type==="BLOCK"){const nm=(e.g.find(x=>x[0]===2)||[0,""])[1].trim();
+          curBlk={name:nm,bx:+((e.g.find(x=>x[0]===10)||[0,0])[1]),by:+((e.g.find(x=>x[0]===20)||[0,0])[1]),ents:[]};blocks[nm]=curBlk;}
+        else if(e.type==="ENDBLK") curBlk=null;
+        else if(curBlk) curBlk.ents.push(e);
+      } else ents.push(e);
+      continue;
+    }
+    i++;
+  }
+  const out={lines:[],polys:[],circles:[],texts:[],layers:new Set()};
+  const get=(e,code)=>{const p=e.g.find(x=>x[0]===code);return p?p[1].trim():undefined;};
+  const num=(e,code,d=0)=>{const v=get(e,code);return v===undefined?d:parseFloat(v);};
+  // T = affine {a,b,c,d,e,f}: x'=a*x+b*y+e, y'=c*x+d*y+f
+  const ID={a:1,b:0,c:0,d:1,e:0,f:0};
+  const ap=(T,x,y)=>({x:T.a*x+T.b*y+T.e,y:T.c*x+T.d*y+T.f});
+  const mul=(P,Q)=>({a:P.a*Q.a+P.b*Q.c,b:P.a*Q.b+P.b*Q.d,c:P.c*Q.a+P.d*Q.c,d:P.c*Q.b+P.d*Q.d,e:P.a*Q.e+P.b*Q.f+P.e,f:P.c*Q.e+P.d*Q.f+P.f});
+  const sc=T=>Math.sqrt(Math.abs(T.a*T.d-T.b*T.c));
+  function walk(list,T,parentLayer,depth){
+    for(let k=0;k<list.length;k++){
+      const e=list[k]; let layer=get(e,8)||"0"; if(layer==="0"&&parentLayer) layer=parentLayer;
+      if(!["VERTEX","SEQEND","ATTRIB"].includes(e.type)) out.layers.add(layer);
+      switch(e.type){
+        case "LINE":{const p=ap(T,num(e,10),num(e,20)),q=ap(T,num(e,11),num(e,21));out.lines.push({layer,x1:p.x,y1:p.y,x2:q.x,y2:q.y});break;}
+        case "LWPOLYLINE":{
+          const pts=[];let cur=null;
+          for(const [c,v] of e.g){ if(c===10){cur={x:+v,y:0};pts.push(cur);} else if(c===20&&cur) cur.y=+v; }
+          const closed=(parseInt(get(e,70)||"0",10)&1)===1 || (pts.length>2&&Math.hypot(pts[0].x-pts.at(-1).x,pts[0].y-pts.at(-1).y)<1e-9);
+          out.polys.push({layer,pts:pts.map(p=>ap(T,p.x,p.y)),closed});break;}
+        case "POLYLINE":{
+          const closed=(parseInt(get(e,70)||"0",10)&1)===1; const pts=[]; let j=k+1;
+          while(j<list.length&&list[j].type==="VERTEX"){pts.push(ap(T,num(list[j],10),num(list[j],20)));j++;}
+          if(j<list.length&&list[j].type==="SEQEND")j++;
+          out.polys.push({layer,pts,closed:closed||(pts.length>2&&Math.hypot(pts[0].x-pts.at(-1).x,pts[0].y-pts.at(-1).y)<1e-9)});
+          k=j-1; break;}
+        case "CIRCLE":{const p=ap(T,num(e,10),num(e,20));out.circles.push({layer,x:p.x,y:p.y,r:num(e,40)*sc(T)});break;}
+        case "TEXT":{
+          const h=parseInt(get(e,72)||"0",10), vv=parseInt(get(e,73)||"0",10);
+          const useAlign=(h||vv)&&get(e,11)!==undefined;
+          const p=useAlign?ap(T,num(e,11),num(e,21)):ap(T,num(e,10),num(e,20));
+          out.texts.push({layer,s:(get(e,1)||"").trim(),x:p.x,y:p.y,src:"TEXT"});break;}
+        case "MTEXT":{
+          let s=e.g.filter(p=>p[0]===3||p[0]===1).map(p=>p[1]).join("");
+          s=s.replace(/\\[A-Za-z][^;\\]*;/g,"").replace(/\\P/g," ").replace(/[{}]/g,"").trim();
+          const p=ap(T,num(e,10),num(e,20));
+          out.texts.push({layer,s,x:p.x,y:p.y,src:"MTEXT"});break;}
+        case "INSERT":{
+          const bname=get(e,2)||"", ix=num(e,10),iy=num(e,20),sx=num(e,41,1),sy=num(e,42,1),rot=num(e,50,0)*Math.PI/180;
+          const B=blocks[bname];
+          const c=Math.cos(rot),s=Math.sin(rot);
+          const local={a:sx*c,b:-sy*s,c:sx*s,d:sy*c,e:ix,f:iy};
+          const T2=mul(T,mul(local,{a:1,b:0,c:0,d:1,e:-(B?B.bx:0),f:-(B?B.by:0)}));
+          // attributes (positions already in parent coords)
+          let attr=null; let j=k+1;
+          if(get(e,66)==="1"){ while(j<list.length&&list[j].type!=="SEQEND"){ const a=list[j];
+              if(a.type==="ATTRIB"){const val=(get(a,1)||"").trim(); if(val){ if(attr===null)attr=val;
+                const al=parseInt(get(a,72)||"0",10)||parseInt(get(a,74)||"0",10);
+                const pa=al&&get(a,11)!==undefined?ap(T,num(a,11),num(a,21)):ap(T,num(a,10),num(a,20));
+                out.texts.push({layer:get(a,8)||layer,s:val,x:pa.x,y:pa.y,src:"ATTRIB"});}}
+              j++; } k=j; }
+          const ip=ap(T,ix,iy);
+          out.texts.push({layer,s:attr!==null?attr:bname,x:ip.x,y:ip.y,src:attr!==null?"BLOCK+ATTRIB":"BLOCK"});
+          if(B&&depth<8) walk(B.ents,T2,layer,depth+1);
+          break;}
+      }
+    }
+  }
+  walk(ents,ID,null,0);
+  out.layers=[...out.layers].sort();
+  return out;
+}
+
+/* ================= geometry ================= */
+function polyArea(p){let a=0;for(let i=0,j=p.length-1;i<p.length;j=i++)a+=(p[j].x*p[i].y-p[i].x*p[j].y);return a/2;}
+function polyCentroid(p){
+  const A=polyArea(p); if(Math.abs(A)<1e-12){const n=p.length;return{x:p.reduce((s,q)=>s+q.x,0)/n,y:p.reduce((s,q)=>s+q.y,0)/n};}
+  let cx=0,cy=0;for(let i=0,j=p.length-1;i<p.length;j=i++){const f=p[j].x*p[i].y-p[i].x*p[j].y;cx+=(p[j].x+p[i].x)*f;cy+=(p[j].y+p[i].y)*f;}
+  return{x:cx/(6*A),y:cy/(6*A)};
+}
+function pip(pt,p){let ins=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if(((a.y>pt.y)!==(b.y>pt.y))&&(pt.x<(b.x-a.x)*(pt.y-a.y)/(b.y-a.y)+a.x))ins=!ins;}return ins;}
+function segDist(pt,a,b){const dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy;let t=l?((pt.x-a.x)*dx+(pt.y-a.y)*dy)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(pt.x-a.x-t*dx,pt.y-a.y-t*dy);}
+function distToCol(pt,c){if(c.kind==="circle")return Math.max(0,Math.hypot(pt.x-c.x,pt.y-c.y)-c.r);if(pip(pt,c.pts))return 0;let m=Infinity;for(let i=0;i<c.pts.length;i++)m=Math.min(m,segDist(pt,c.pts[i],c.pts[(i+1)%c.pts.length]));return m;}
+function onEdge(q,p){for(let i=0;i<p.length;i++)if(segDist(q,p[i],p[(i+1)%p.length])<1e-6)return true;return false;}
+function cleanPts(p){const q=p.slice();if(q.length>2&&Math.hypot(q[0].x-q.at(-1).x,q[0].y-q.at(-1).y)<1e-9)q.pop();return q;}
+// oriented box from longest edge direction
+function orientedBox(p){
+  let best=0,ang=0;
+  for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];const l=Math.hypot(b.x-a.x,b.y-a.y);if(l>best){best=l;ang=Math.atan2(b.y-a.y,b.x-a.x);}}
+  const c=Math.cos(-ang),s=Math.sin(-ang);
+  const loc=p.map(q=>({u:q.x*c-q.y*s,v:q.x*s+q.y*c}));
+  const u0=Math.min(...loc.map(q=>q.u)),u1=Math.max(...loc.map(q=>q.u)),v0=Math.min(...loc.map(q=>q.v)),v1=Math.max(...loc.map(q=>q.v));
+  return{ang,u0,u1,v0,v1};
+}
+function boxToWorld(ang,u,v){const c=Math.cos(ang),s=Math.sin(ang);return{x:u*c-v*s,y:u*s+v*c};}
+
+/* ================= state ================= */
+const S={fileNames:{},sheets:null,dxf:null,results:[],filter:"all",sel:null,sort:{k:null,dir:1},view:null};
+const $=id=>document.getElementById(id);
+const LS="colReacTool.v1";
+function saved(){try{return JSON.parse(localStorage.getItem(LS)||"{}");}catch(e){return{};}}
+function save(o){try{localStorage.setItem(LS,JSON.stringify({...saved(),...o}));}catch(e){}}
+
+function fillSelect(sel,opts,value){sel.innerHTML="";for(const o of opts){const op=document.createElement("option");op.value=o.v;op.textContent=o.t;sel.appendChild(op);}if(value!=null&&opts.some(o=>String(o.v)===String(value)))sel.value=value;}
+const find=(hs,res)=>{for(const re of res){const i=hs.findIndex(h=>re.test(h));if(i>=0)return i;}return -1;};
+
+$("fXlsx").addEventListener("change",async ev=>{
+  const f=ev.target.files[0];if(!f)return;S.fileNames.xlsx=f.name;$("fnX").textContent=f.name;$("fbX").classList.add("loaded");
+  try{S.sheets=(await readXlsx(await f.arrayBuffer())).map(s=>({name:s.name,...tableOf(s)}));setupMapping();autoUnit();}
+  catch(e){S.sheets=null;$("loadStatus").textContent="Could not read the Excel file: "+e.message;}
+  updStatus();
+});
+$("fDxf").addEventListener("change",async ev=>{
+  const f=ev.target.files[0];if(!f)return;S.fileNames.dxf=f.name;$("fnD").textContent=f.name;$("fbD").classList.add("loaded");
+  const buf=await f.arrayBuffer();
+  const head=new TextDecoder("latin1").decode(new Uint8Array(buf,0,Math.min(buf.byteLength,20000)));
+  const cp=/\$DWGCODEPAGE\s*\r?\n\s*3\s*\r?\n\s*ANSI_(\d+)/i.exec(head);
+  let txt; try{txt=new TextDecoder(/AC10(2[1-9]|3\d)/.test(head)||!cp?"utf-8":"windows-"+cp[1]).decode(buf);}catch(e){txt=new TextDecoder("utf-8").decode(buf);}
+  if(!/\bSECTION\b/.test(txt.slice(0,2000))){$("loadStatus").textContent="The DXF must be ASCII (binary DXF is not supported).";return;}
+  try{S.dxf=parseDxf(txt);setupLayers();autoUnit();}catch(e){S.dxf=null;$("loadStatus").textContent="Could not read the DXF: "+e.message;}
+  updStatus();
+});
+function updStatus(){
+  const a=S.sheets?`SAFE: ${S.sheets.length} tables`:"SAFE: not loaded";
+  const b=S.dxf?`DXF: ${S.dxf.polys.length} polylines · ${S.dxf.circles.length} circles · ${S.dxf.texts.length} texts/blocks · ${S.dxf.lines.length} lines`:"DXF: not loaded";
+  $("loadStatus").textContent=a+" — "+b;
+}
+
+function setupMapping(){
+  $("mapCard").hidden=false;$("mapEmpty").hidden=true; const sv=saved();
+  const shOpts=S.sheets.map((s,i)=>({v:i,t:`${s.name} (${s.data.length} rows)`}));
+  const guessSheet=(re)=>{const i=S.sheets.findIndex(s=>re.test(s.name));return i>=0?i:0;};
+  fillSelect($("mCoordSheet"),shOpts,sv.coordSheetName!=null?S.sheets.findIndex(s=>s.name===sv.coordSheetName):guessSheet(/coord|point.*geom|geometry/i));
+  fillSelect($("mReacSheet"),shOpts,sv.reacSheetName!=null?S.sheets.findIndex(s=>s.name===sv.reacSheetName):guessSheet(/reac/i));
+  const refreshCoord=()=>{const s=S.sheets[+$("mCoordSheet").value],o=s.headers.map((h,i)=>({v:i,t:h}));
+    fillSelect($("mCoordPt"),o,pick(s,"cPt",[/^point$/i,/^(joint|node|label|name)$/i,/point/i]));
+    fillSelect($("mCoordX"),o,pick(s,"cX",[/^(global)?x$/i,/x/i]));
+    fillSelect($("mCoordY"),o,pick(s,"cY",[/^(global)?y$/i,/y/i]));};
+  const refreshReac=()=>{const s=S.sheets[+$("mReacSheet").value],o=s.headers.map((h,i)=>({v:i,t:h}));
+    fillSelect($("mReacPt"),o,pick(s,"rPt",[/^point$/i,/^(joint|node|label|name)$/i,/point/i]));
+    fillSelect($("mReacCase"),[{v:-1,t:"— none —"},...o],pick(s,"rCase",[/combo/i,/case/i,/load/i],-1));
+    fillSelect($("mReacFz"),o,pick(s,"rFz",[/^fz$/i,/^f\s*z$/i,/fz/i]));
+    refreshCombos();};
+  $("mCoordSheet").onchange=refreshCoord;$("mReacSheet").onchange=refreshReac;$("mReacCase").onchange=refreshCombos;
+  refreshCoord();refreshReac();
+}
+function pick(s,key,res,dflt=0){const sv=saved();if(sv[key]!=null&&s.headers.includes(sv[key]))return s.headers.indexOf(sv[key]);const i=find(s.headers,res);return i>=0?i:dflt;}
+function refreshCombos(){
+  const s=S.sheets[+$("mReacSheet").value],ci=+$("mReacCase").value;
+  const vals=ci<0?["(single case)"]:[...new Set(s.data.map(r=>r[ci]).filter(v=>v!=null).map(String))];
+  fillSelect($("combo"),vals.map(v=>({v,t:v})),saved().combo);
+}
+function autoUnit(force){
+  if(!S.sheets||!S.dxf)return;
+  try{
+    const cs=S.sheets[+$("mCoordSheet").value],rs=S.sheets[+$("mReacSheet").value],kS=+$("uSafe").value,ix=+$("mCoordX").value,iy=+$("mCoordY").value,ip=+$("mCoordPt").value;
+    const rp=+$("mReacPt").value, withR=new Set(rs.data.map(r=>r[rp]).filter(v=>v!=null).map(String));
+    const P=cs.data.filter(r=>typeof r[ix]==="number"&&typeof r[iy]==="number").map(r=>({n:String(r[ip]),x:r[ix]*kS,y:r[iy]*kS}));
+    const PR=P.filter(p=>withR.has(p.n)); const cand=PR.length?PR:P;
+    if(!cand.length)return;
+    const tol=Math.max((+$("tol").value||1)/1000,1e-4);
+    const H=new Map(), key=(x,y)=>Math.round(x/tol)+","+Math.round(y/tol);
+    for(const p of P){const kx=Math.round(p.x/tol),ky=Math.round(p.y/tol);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const k=(kx+a)+","+(ky+b);if(!H.has(k))H.set(k,[]);H.get(k).push(p);}}
+    const shapesOf=layer=>S.dxf.polys.filter(p=>p.layer===layer&&p.closed&&p.pts.length>=3).map(p=>{const q=cleanPts(p.pts),ct=polyCentroid(q),b=orientedBox(q);
+        const L=Math.max(b.u1-b.u0,b.v1-b.v0),B=Math.min(b.u1-b.u0,b.v1-b.v0);
+        return{x:ct.x,y:ct.y,wall:L>5*B,poly:q,x0:Math.min(...q.map(v=>v.x)),x1:Math.max(...q.map(v=>v.x)),y0:Math.min(...q.map(v=>v.y)),y1:Math.max(...q.map(v=>v.y))};})
+      .concat(S.dxf.circles.filter(c=>c.layer===layer).map(c=>({x:c.x,y:c.y})));
+    const count=(C,dx,dy)=>{let n=0;for(const c of C){
+      if(c.wall){const hit=P.some(p=>{const x=p.x+dx,y=p.y+dy;return x>=c.x0&&x<=c.x1&&y>=c.y0&&y<=c.y1&&pip({x,y},c.poly);});if(hit)n++;continue;}
+      const x=c.x-dx,y=c.y-dy;const L=H.get(key(x,y));if(L&&L.some(p=>Math.hypot(p.x-x,p.y-y)<=tol))n++;}return n;};
+    const evalLayer=layer=>{const C0=shapesOf(layer); if(!C0.length)return{n:0,C0};
+      let best=null;
+      for(const k of [0.001,0.01,1]){
+        const C=C0.map(c=>c.wall?{wall:true,poly:c.poly.map(v=>({x:v.x*k,y:v.y*k})),x0:c.x0*k,x1:c.x1*k,y0:c.y0*k,y1:c.y1*k,x:c.x*k,y:c.y*k}:{x:c.x*k,y:c.y*k});
+        const n0=count(C,0,0); if(!best||n0>best.n)best={k,n:n0,dx:0,dy:0};
+        const pts=C.filter(c=>!c.wall); if(!pts.length)continue;
+        const minx=Math.min(...pts.map(c=>c.x)),miny=Math.min(...pts.map(c=>c.y));
+        const anchors=pts.slice().sort((a,b)=>Math.hypot(a.x-minx,a.y-miny)-Math.hypot(b.x-minx,b.y-miny)).slice(0,3);
+        for(const a of anchors)for(const p of cand){const dx=a.x-p.x,dy=a.y-p.y;const n=count(C,dx,dy);if(n>best.n)best={k,n,dx,dy};}
+      }
+      return{...best,C0};};
+    const enough=r=>r.C0.length&&r.n>=Math.min(Math.max(3,Math.ceil(r.C0.length/2)),r.C0.length);
+    let layer=$("lCol").value, best=evalLayer(layer), switched=false;
+    if(!enough(best)){ // try every layer that holds closed shapes; keep the one that matches most SAFE points
+      const layers=[...new Set([...S.dxf.polys.filter(p=>p.closed).map(p=>p.layer),...S.dxf.circles.map(c=>c.layer)])].filter(l=>l!==layer);
+      for(const l of layers){const r=evalLayer(l);if(enough(r)&&(!enough(best)||r.n>best.n)){best=r;layer=l;switched=true;}}
+    }
+    if(enough(best)){
+      if(switched)$("lCol").value=layer;
+      $("uDxf").value=String(best.k);$("dx").value=+best.dx.toFixed(4);$("dy").value=+best.dy.toFixed(4);
+      const shifted=Math.abs(best.dx)>1e-6||Math.abs(best.dy)>1e-6;
+      $("unitHint").textContent=`Units detected: ${best.n} of ${best.C0.length} shapes match${shifted?" after origin shift":""}.${switched?` Columns layer set to "${layer}" (best match with SAFE).`:""}`;
+      $("alignHint").textContent=shifted?`Origins differ — offset set to X ${best.dx.toFixed(3)} m, Y ${best.dy.toFixed(3)} m. Check before use.`:"Same origin in both files.";
+      autoSlab();
+    }else{$("alignHint").textContent=`No layer/offset matches enough SAFE points (best: ${best.n} of ${best.C0.length} on "${$("lCol").value}"). Check the columns layer and units.`;}
+  }catch(e){$("alignHint").textContent="Auto-align failed: "+e.message;}
+}
+// slab outline: if none chosen, take the layer whose largest closed polyline contains the most columns
+function autoSlab(){
+  if($("lSlab").value)return;
+  const k=+$("uDxf").value, cols=S.dxf.polys.filter(p=>p.layer===$("lCol").value&&p.closed).map(p=>polyCentroid(cleanPts(p.pts)));
+  if(!cols.length)return;
+  let best=null;
+  for(const p of S.dxf.polys){ if(!p.closed||p.layer===$("lCol").value||p.pts.length<3)continue;
+    const q=cleanPts(p.pts),A=Math.abs(polyArea(q)),n=cols.filter(c=>pip(c,q)||onEdge(c,q)).length;
+    if(n>=Math.max(2,cols.length*0.6)&&(!best||n>best.n||(n===best.n&&A>best.A)))best={layer:p.layer,n,A};}
+  if(best){$("lSlab").value=best.layer;$("unitHint").textContent+=` Slab outline layer set to "${best.layer}".`;}
+}
+function setupLayers(){
+  $("dxfCard").hidden=false;$("dxfEmpty").hidden=true; const sv=saved();
+  const o=[{v:"",t:"— none —"},...S.dxf.layers.map(l=>({v:l,t:l}))];
+  const g0=(re,not)=>{const l=S.dxf.layers.find(x=>re.test(x)&&!(not&&not.test(x)));return l||"";};
+  // a saved choice is reused only when that layer exists in this drawing
+  const keyOf={};const g=(re,not)=>g0(re,not);
+  const pickL=(k,guess)=>sv[k]&&S.dxf.layers.includes(sv[k])?sv[k]:guess;
+  fillSelect($("lCol"),o,pickL("lCol",g(/col|عمود|اعمدة|wall/i,/name|tag|text|نص|اسم|txt|beam|كمر/i)));
+  fillSelect($("lName"),o,pickL("lName",g(/c.?num|col.*(no|num|name|tag|text)|name|tag|number|نص|اسم/i,/axis|grid|indic/i)));
+  fillSelect($("lSlab"),o,pickL("lSlab",g(/slab|بلاط|outline|edge|s.?layout|layout/i)));
+  fillSelect($("lOpen"),o,pickL("lOpen",g(/open|فتح|void/i)));
+  fillSelect($("lGrid"),o,pickL("lGrid",g(/grid|axis|axes|محاور/i,/indic|dim|text|txt|bubble/i)));
+  // label layer: the one holding the most short texts near grid ends — default: layer with "axis-indication"/bubble, else none
+  fillSelect($("lGridTxt"),o,pickL("lGridTxt",g(/indic|bubble|grid.*(txt|text|tag)|axis.*(txt|text|tag)/i)));
+  for(const k of ["tol","dEff","hFloor","nameDist"]) if(sv[k]!=null) $(k).value=sv[k];
+  $("dx").value=0;$("dy").value=0;
+}
+
+/* ================= main run ================= */
+$("btnRun").addEventListener("click",()=>{
+  if(!S.sheets||!S.dxf){$("runStatus").textContent="Open both files first.";return;}
+  const cs=S.sheets[+$("mCoordSheet").value], rs=S.sheets[+$("mReacSheet").value];
+  save({coordSheetName:cs.name,reacSheetName:rs.name,cPt:cs.headers[+$("mCoordPt").value],cX:cs.headers[+$("mCoordX").value],cY:cs.headers[+$("mCoordY").value],
+        rPt:rs.headers[+$("mReacPt").value],rCase:+$("mReacCase").value<0?null:rs.headers[+$("mReacCase").value],rFz:rs.headers[+$("mReacFz").value],
+        lCol:$("lCol").value,lName:$("lName").value,lSlab:$("lSlab").value,lOpen:$("lOpen").value,lGrid:$("lGrid").value,lGridTxt:$("lGridTxt").value,
+        uDxf:$("uDxf").value,uSafe:$("uSafe").value,tol:$("tol").value,nameDist:$("nameDist").value,dEff:$("dEff").value,hFloor:$("hFloor").value,combo:$("combo").value});
+  run();
+});
+$("btnAlign").addEventListener("click",()=>autoUnit(true));
+$("btnReset").addEventListener("click",()=>{try{localStorage.removeItem(LS);}catch(e){} if(S.sheets)setupMapping(); if(S.dxf)setupLayers(); autoUnit(true); $("runStatus").textContent="Settings reset — layers and units detected again.";});
+$("combo").addEventListener("change",()=>{if(S.results.length){save({combo:$("combo").value});run();}});
+
+function run(){
+  const kD=+$("uDxf").value, kS=+$("uSafe").value, tol=(+$("tol").value||0)/1000;
+  const dx=+$("dx").value||0, dy=+$("dy").value||0;
+  const dEff=(+$("dEff").value||0)/1000, hF=+$("hFloor").value||0;
+  const cs=S.sheets[+$("mCoordSheet").value], rs=S.sheets[+$("mReacSheet").value];
+  const ci={p:+$("mCoordPt").value,x:+$("mCoordX").value,y:+$("mCoordY").value};
+  const ri={p:+$("mReacPt").value,c:+$("mReacCase").value,f:+$("mReacFz").value};
+  const combo=$("combo").value;
+
+  // SAFE points (meters, shifted into DXF frame)
+  const pts=[];
+  for(const r of cs.data){const x=r[ci.x],y=r[ci.y];if(typeof x!=="number"||typeof y!=="number"||r[ci.p]==null)continue;pts.push({name:String(r[ci.p]),x:x*kS+dx,y:y*kS+dy});}
+  const reac={}, reacConflict=new Set(), hasReac=new Set();
+  for(const r of rs.data){if(r[ri.p]!=null&&typeof r[ri.f]==="number")hasReac.add(String(r[ri.p]));}
+  for(const r of rs.data){if(r[ri.p]==null)continue;if(ri.c>=0&&String(r[ri.c])!==combo)continue;const f=r[ri.f];if(typeof f!=="number")continue;const k=String(r[ri.p]);if(k in reac&&Math.abs(reac[k]-f)>1e-6)reacConflict.add(k);reac[k]=f;}
+
+  // DXF entities in meters
+  const sc=p=>({x:p.x*kD,y:p.y*kD});
+  const cols=[];
+  for(const p of S.dxf.polys) if(p.layer===$("lCol").value&&p.closed){const q=cleanPts(p.pts).map(sc);if(q.length>=3)cols.push({kind:"poly",pts:q});}
+  for(const c of S.dxf.circles) if(c.layer===$("lCol").value) cols.push({kind:"circle",x:c.x*kD,y:c.y*kD,r:c.r*kD});
+  // outlines drawn more than once at the same place: identical → keep one; concentric of different size → keep the smaller, flag for review
+  {const geo=c=>c.kind==="circle"?{x:c.x,y:c.y,a:Math.PI*c.r*c.r}:(()=>{const ct=polyCentroid(c.pts);return{x:ct.x,y:ct.y,a:Math.abs(polyArea(c.pts))};})();
+   const G=cols.map(c=>({c,...geo(c)})), groups=[];
+   for(const g of G){const h=groups.find(gr=>Math.hypot(gr[0].x-g.x,gr[0].y-g.y)<=Math.max(tol,0.002));if(h)h.push(g);else groups.push([g]);}
+   cols.length=0;
+   for(const gr of groups){
+     if(gr.length===1){cols.push(gr[0].c);continue;}
+     gr.sort((a,b)=>a.a-b.a); const keep=gr[0].c, same=gr.every(g=>Math.abs(g.a-gr[0].a)<=0.01*gr[0].a);
+     keep.dupInfo=same?`Outline drawn ${gr.length}× at the same place in the DXF — counted once`:null;
+     keep.dupIssue=same?null:`${gr.length} outlines share this centroid (areas ${gr.map(g=>g.a.toFixed(3)).join(" / ")} m²) — smallest used; check which is the column`;
+     cols.push(keep);}
+  }
+  const names=S.dxf.texts.filter(t=>t.layer===$("lName").value&&t.s).map(t=>({s:t.s,x:t.x*kD,y:t.y*kD,used:0}));
+  const slabAll=S.dxf.polys.filter(p=>p.layer===$("lSlab").value&&p.closed).map(p=>cleanPts(p.pts).map(sc));
+  // a closed polyline on the slab layer that lies inside another one = opening
+  const within=(a,b)=>a!==b&&Math.abs(polyArea(a))<Math.abs(polyArea(b))&&a.every(q=>pip(q,b)||onEdge(q,b));
+  const slabs=slabAll.filter(a=>!slabAll.some(b=>within(a,b)));
+  const opens=[...slabAll.filter(a=>slabAll.some(b=>within(a,b))),
+    ...($("lOpen").value&&$("lOpen").value!==$("lSlab").value?S.dxf.polys.filter(p=>p.layer===$("lOpen").value&&p.closed).map(p=>cleanPts(p.pts).map(sc)):[])];
+  const gridTxt=$("lGridTxt").value?S.dxf.texts.filter(t=>t.layer===$("lGridTxt").value&&t.s&&t.s.length<=6).map(t=>({s:t.s,x:t.x*kD,y:t.y*kD})):[];
+  const colCent=cols.map(c=>c.kind==="circle"?{x:c.x,y:c.y}:polyCentroid(c.pts));
+  const notOpen=opens.filter(o=>colCent.some(q=>pip(q,o)));
+  for(const o of notOpen) opens.splice(opens.indexOf(o),1);
+  const grid=buildGrid(S.dxf.lines.filter(l=>l.layer===$("lGrid").value).map(l=>({x1:l.x1*kD,y1:l.y1*kD,x2:l.x2*kD,y2:l.y2*kD})),
+                       S.dxf.polys.filter(p=>p.layer===$("lGrid").value&&!p.closed&&p.pts.length===2).map(p=>({x1:p.pts[0].x*kD,y1:p.pts[0].y*kD,x2:p.pts[1].x*kD,y2:p.pts[1].y*kD})),gridTxt);
+
+  const maxND=(+$("nameDist").value||0)/1000;
+  // each name -> nearest column outline within maxND; ambiguous if 2nd nearest is not clearly farther
+  const colNames=cols.map(()=>[]), colNameWarn=cols.map(()=>[]);
+  for(const n of names){
+    const ds=cols.map((c,i)=>({i,d:distToCol(n,c)})).sort((a,b)=>a.d-b.d);
+    if(!ds.length||ds[0].d>maxND+1e-9)continue;
+    const a=ds[0],b=ds[1];
+    if(a.d>0&&b&&b.d<=maxND+1e-9&&b.d<a.d*1.5+0.05){n.used++;colNameWarn[a.i].push(`Name ${n.s} is equally close to more than one column`);colNameWarn[b.i].push(`Name ${n.s} is equally close to more than one column`);continue;}
+    n.used++;colNames[a.i].push({s:n.s,d:a.d});
+  }
+  const res=[];
+  for(const [ci_,c] of cols.entries()){
+    // geometry
+    let cx,cy,area,L,B,shape,box=null;
+    if(c.kind==="circle"){cx=c.x;cy=c.y;area=Math.PI*c.r*c.r;L=B=2*c.r;shape="Circle";}
+    else{const ct=polyCentroid(c.pts);cx=ct.x;cy=ct.y;area=Math.abs(polyArea(c.pts));box=orientedBox(c.pts);L=box.u1-box.u0;B=box.v1-box.v0;if(B>L){[L,B]=[B,L];}
+      const boxA=L*B; shape=(c.pts.length===4&&Math.abs(boxA-area)<1e-6*Math.max(1,boxA))?"Rect":"Poly";
+      if(shape==="Poly"){ // L/T/U shapes: equivalent developed length & thickness from area and perimeter (exact for a rectangle)
+        let per=0;for(let i=0;i<c.pts.length;i++){const a=c.pts[i],b=c.pts[(i+1)%c.pts.length];per+=Math.hypot(b.x-a.x,b.y-a.y);}
+        const h=per/2,disc=h*h-4*area; if(disc>0){const t=(h-Math.sqrt(disc))/2; if(t>0){B=t;L=h-t;}}}}
+    const issues=[...colNameWarn[ci_]], info=[];
+    if(c.dupInfo)info.push(c.dupInfo); if(c.dupIssue)issues.push(c.dupIssue);
+    // name
+    const hits=colNames[ci_]; let name="";
+    if(hits.length===1){name=hits[0].s;}
+    else if(hits.length===0){if(!issues.length)issues.push(maxND>0?"No name inside or near the outline":"No name inside the outline");}
+    else{const ins=hits.filter(h=>h.d===0);if(ins.length===1){name=ins[0].s;}else{name=hits.map(h=>h.s).join(" / ");issues.push("More than one name for this column");}}
+    // SAFE point
+    // type
+    let type="Column";
+    if(c.kind!=="circle"&&L>5*B){type=B>=0.12-1e-9?"Wall":"Wall?";if(B<0.12-1e-9)issues.push("Wall thinner than 120 mm");}
+    const isWall=type!=="Column";
+    let wallPts=null;
+    if(isWall){ // all SAFE points inside the outline (or on it within tolerance) that carry reactions
+      const inW=pts.filter(p=>pip(p,c.pts)||distToCol(p,c)<=tol);
+      const groups=[];for(const p of inW){const g=groups.find(g=>Math.hypot(g[0].x-p.x,g[0].y-p.y)<=tol);if(g)g.push(p);else groups.push([p]);}
+      wallPts=[];
+      for(const g of groups){const wr=g.filter(p=>hasReac.has(p.name));
+        if(wr.length===1){wallPts.push(wr[0]);if(g.length>1)info.push(`Duplicate SAFE points ${g.map(p=>p.name).join("/")} → ${wr[0].name}`);}
+        else if(wr.length>1){wallPts.push(wr[0]);issues.push(`SAFE points ${wr.map(p=>p.name).join("/")} share one location and all have reactions — ${wr[0].name} used`);}}
+    }
+    let near=isWall?[]:pts.filter(p=>Math.hypot(p.x-cx,p.y-cy)<=tol);
+    if(near.length>1){const wr=near.filter(p=>hasReac.has(p.name));if(wr.length===1){info.push(`Duplicate SAFE points ${near.map(p=>p.name).join("/")} → ${wr[0].name} (has reactions)`);near=wr;}}
+    let pt=null,dist=null;
+    if(isWall){}
+    else if(near.length===1){pt=near[0];dist=Math.hypot(pt.x-cx,pt.y-cy);}
+    else if(near.length===0){
+      const nn=pts.map(p=>({p,d:Math.hypot(p.x-cx,p.y-cy)})).sort((a,b)=>a.d-b.d)[0]; if(nn) dist=nn.d;
+      issues.push(nn&&nn.d<0.05?`No SAFE point within tolerance — nearest is ${nn.p.name} at ${(nn.d*1000).toFixed(1)} mm`:"No SAFE point at the column centroid");}
+    else issues.push("More than one SAFE point at the centroid");
+    let R=pt?reac[pt.name]:undefined, ptLabel=pt?pt.name:"", usedNames=pt?[pt.name]:[];
+    if(pt&&R===undefined)issues.push("SAFE point has no reaction for this load case");
+    if(pt&&reacConflict.has(pt.name))issues.push("Several differing rows for this point and load case — last row used");
+    if(isWall){
+      if(!wallPts.length){issues.push("No SAFE point with reactions inside the wall outline");}
+      else{const miss=wallPts.filter(p=>reac[p.name]===undefined);
+        if(miss.length)issues.push(`No reaction for this load case at ${miss.map(p=>p.name).join(", ")}`);
+        const got=wallPts.filter(p=>reac[p.name]!==undefined);
+        if(got.length){R=got.reduce((a,p)=>a+reac[p.name],0);}
+        if(got.some(p=>reacConflict.has(p.name)))issues.push("Several differing rows for a wall point — last row used");
+        usedNames=wallPts.map(p=>p.name); ptLabel=wallPts.length===1?wallPts[0].name:`${wallPts.length} pts`;
+        info.push(`Σ of ${wallPts.length} SAFE point${wallPts.length>1?"s":""}: ${usedNames.join(", ")}`);}
+    }
+    // classification
+    let pos="—", sides=null, pcode="", diagHits=[];
+    if(isWall) pos="n/a (wall)";
+    else if(slabs.length&&dEff>0){const k=classify(c,box,dEff/2,slabs,opens);pos=k.pos;sides=k.sides;pcode=k.code;diagHits=k.diag;
+      if(k.diag.length)issues.push(`Slab edge/opening touches the critical perimeter only at the ${k.diag.join(", ")} corner — classified ${pos}; check whether to treat as edge`);}
+    else if(!dEff) pos="(enter d)";
+    // location
+    const loc=grid?locate(grid,cx,cy):"—";
+    res.push({id:res.length,c,name,cx,cy,area,L,B,shape,type,sides,pcode,box,diagHits,pt:ptLabel,usedNames,dist,R,pos,loc,
+      vol:hF>0?area*hF:null,status:issues.length===0?"ok":(ptLabel||name?"rev":"bad"),issues,info});
+  }
+  // type marks: group by shape+dims (mm)
+  const groups={};
+  for(const r of res){const key=`${r.type}|${r.shape}|${Math.round(r.L*1000)}|${Math.round(r.B*1000)}`;(groups[key]??=[]).push(r);}
+  const keys=Object.keys(groups).sort((a,b)=>{const [ta,,la,ba]=a.split("|"),[tb,,lb,bb]=b.split("|");return ta.localeCompare(tb)||(la*ba)-(lb*bb);});
+  const cnt={};for(const k of keys){const t=k.split("|")[0].startsWith("Wall")?"W":"C";cnt[t]=(cnt[t]||0)+1;for(const r of groups[k])r.mark=t+cnt[t];}
+  // orphan names / points
+  const orphanNames=names.filter(n=>!n.used).map(n=>n.s);
+  const usedPts=new Set(res.flatMap(r=>r.usedNames));
+  const orphanPts=pts.filter(p=>!usedPts.has(p.name)&&reac[p.name]!==undefined).map(p=>p.name);
+  const fzU=(rs.units||[])[ri.f]||"";
+  const raw=rs.data.filter(r=>r[ri.p]!=null&&typeof r[ri.f]==="number").map(r=>[String(r[ri.p]),ri.c>=0?String(r[ri.c]):"(single case)",r[ri.f]]);
+  const cases=[...new Set(raw.map(r=>r[1]))];
+  S.results=res;S.extra={raw,cases,fzU,notOpen,opens,gridSrc:grid?grid.src:null,orphanNames,orphanPts,slabs,opens,grid,cols,names,pts,combo};
+  const nOk=res.filter(r=>r.status==="ok").length;
+  const gs=!grid?"No grid":grid.src==="drawing"?"Grid labels from drawing":grid.src==="mixed"?"Grid labels partly automatic — check":"Grid labels automatic";
+  $("runStatus").textContent=`${gs}${notOpen.length?` · ${notOpen.length} inner shape(s) with a column not treated as opening`:""} · unmatched names ${orphanNames.length} · SAFE points with reaction but no column ${orphanPts.length}`;
+  $("btnExport").disabled=false; if(W.files)$("btnFill").disabled=false;
+  if(W.files&&!$("wFloor").disabled){} computePunch();
+  S.view=null;S.cam3=null;S.sel=null;$("info").hidden=true;renderFilters();renderTable();renderPlan();if(S.mode==="3d")render3d();
+}
+
+// returns {pos, sides:[{dir, cause, pts}]} — each side of the critical perimeter at d/2, flagged if cut by the slab edge or an opening
+function classify(c,box,off,slabs,opens){
+  const why=p=>!slabs.some(s=>pip(p,s))?"slab edge":opens.some(o=>pip(p,o))?"opening":null;
+  const compass=(nx,ny)=>{const a=(Math.atan2(ny,nx)*180/Math.PI+360)%360;return["E","NE","N","NW","W","SW","S","SE"][Math.round(a/45)%8];};
+  let sides=[];
+  if(c.kind==="circle"){
+    const r=c.r+off,N=9;
+    for(const q of [3,0,1,2]){ // bottom,right,top,left
+      const pts=[];let cause=null;
+      for(let k=0;k<N;k++){const a=q*Math.PI/2+(-38+76*k/(N-1))*Math.PI/180;const p={x:c.x+r*Math.cos(a),y:c.y+r*Math.sin(a)};pts.push(p);const w=why(p);if(w&&!cause)cause=w;}
+      sides.push({dir:compass(Math.cos(q*Math.PI/2),Math.sin(q*Math.PI/2)),cause,pts,len:2*c.r,vertical:q%2===0});}
+  }else{
+    const {u0,u1,v0,v1,ang}=box,N=11;
+    const defs=[[t=>[u0+t*(u1-u0),v0-off],[0,-1]],[t=>[u1+off,v0+t*(v1-v0)],[1,0]],[t=>[u0+t*(u1-u0),v1+off],[0,1]],[t=>[u0-off,v0+t*(v1-v0)],[-1,0]]];
+    for(const [fn,[nu,nv]] of defs){let cause=null;
+      for(let k=0;k<N;k++){const t=0.05+0.9*k/(N-1);const [u,v]=fn(t);const w=why(boxToWorld(ang,u,v));if(w&&!cause)cause=w;}
+      const ends=[fn(0),fn(1)].map(([u,v])=>boxToWorld(ang,u,v)); const nw=boxToWorld(ang,nu,nv);
+      sides.push({dir:compass(nw.x,nw.y),cause,pts:ends,len:nu?(v1-v0):(u1-u0),vertical:Math.abs(nw.x)>Math.abs(nw.y)});}
+    // perimeter corners (outside the face extents): an opening or edge there touches the column only diagonally
+    var cornerHits=[];
+    for(const [u,v,nx,ny] of [[u1+off*0.7,v1+off*0.7,1,1],[u0-off*0.7,v1+off*0.7,-1,1],[u0-off*0.7,v0-off*0.7,-1,-1],[u1+off*0.7,v0-off*0.7,1,-1]]){
+      const w=why(boxToWorld(ang,u,v)); if(w){const nw=boxToWorld(ang,nx,ny);cornerHits.push(`${compass(nw.x,nw.y)} (${w})`);}}
+  }
+  const cut=sides.map(x=>!!x.cause), n=cut.filter(Boolean).length;
+  let pos="Review";
+  if(n===0)pos="Interior"; else if(n===1)pos="Edge";
+  else if(n===2){const i=cut.indexOf(true),j=cut.lastIndexOf(true);if(j-i===1||(i===0&&j===3))pos="Corner";}
+  // punching-sheet code: B = short side, H = long side; "edge b" = the cut face is a B-length face
+  let code=pos==="Interior"?"int":pos==="Corner"?"cor":pos==="Edge"?"edge":"review";
+  if(pos==="Edge"){const sd=sides.find(x=>x.cause),lens=sides.map(x=>x.len),mn=Math.min(...lens),mx=Math.max(...lens);
+    code=Math.abs(mx-mn)<1e-4?(sd.vertical?"edge h":"edge b"):(Math.abs(sd.len-mn)<1e-4?"edge b":"edge h");}
+  const cutDirs=new Set(sides.filter(x=>x.cause).map(x=>x.dir));
+  const diag=(typeof cornerHits!=="undefined"?cornerHits:[]).filter(h=>!h.split(" ")[0].split("").some(ch=>cutDirs.has(ch)));
+  return{pos,sides,code,diag};
+}
+const posDetail=r=>(r.sides||[]).filter(x=>x.cause).map(x=>`${x.dir} (${x.cause})`).join(" + ");
+
+function buildGrid(lines,extra,labels){
+  const all=[...lines,...extra]; if(!all.length)return null;
+  const H=[],V=[];
+  for(const l of all){const dx=l.x2-l.x1,dy=l.y2-l.y1,len=Math.hypot(dx,dy);if(len<1e-6)continue;
+    const a=Math.abs(Math.atan2(dy,dx)*180/Math.PI);
+    if(a<1||a>179)H.push({v:(l.y1+l.y2)/2,a:Math.min(l.x1,l.x2),b:Math.max(l.x1,l.x2)});
+    else if(Math.abs(a-90)<1)V.push({v:(l.x1+l.x2)/2,a:Math.min(l.y1,l.y2),b:Math.max(l.y1,l.y2)});}
+  const merge=arr=>{arr.sort((p,q)=>p.v-q.v);const o=[];for(const x of arr){const l=o.at(-1);if(l&&Math.abs(x.v-l.v)<0.01){l.a=Math.min(l.a,x.a);l.b=Math.max(l.b,x.b);continue;}o.push({...x});}
+    // drop tiny ticks (< 20% of the longest)
+    const mx=Math.max(...o.map(q=>q.b-q.a),0);return o.filter(q=>q.b-q.a>=0.2*mx);};
+  const h=merge(H).reverse(), v=merge(V).reverse(); // top→bottom, right→left
+  const letter=i=>{let s="";i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26);}return s;};
+  let src="auto";
+  let hn=h.map((_,i)=>String(i+1)), vn=v.map((_,i)=>letter(i));
+  if(labels&&labels.length&&h.length&&v.length){
+    const x0=Math.min(...v.map(q=>q.v)),x1=Math.max(...v.map(q=>q.v)),y0=Math.min(...h.map(q=>q.v)),y1=Math.max(...h.map(q=>q.v));
+    const uniq=(arr,key)=>{const m=new Map();for(const t of arr){const r=m.get(t.s)||{s:t.s,sum:0,n:0};r.sum+=t[key];r.n++;m.set(t.s,r);}return [...m.values()].map(r=>({s:r.s,v:r.sum/r.n}));};
+    const vl=uniq(labels.filter(t=>(t.y>y1+0.05||t.y<y0-0.05)&&t.x>=x0-3&&t.x<=x1+3),"x").sort((p,q)=>q.v-p.v);
+    const hl=uniq(labels.filter(t=>(t.x>x1+0.05||t.x<x0-0.05)&&t.y>=y0-3&&t.y<=y1+3),"y").sort((p,q)=>q.v-p.v);
+    if(vl.length===v.length){vn=vl.map(q=>q.s);src="drawing";}
+    if(hl.length===h.length){hn=hl.map(q=>q.s);src=src==="drawing"?"drawing":"mixed";} else if(src==="drawing")src="mixed";
+  }
+  return{h:h.map((q,i)=>({y:q.v,n:hn[i]})),v:v.map((q,i)=>({x:q.v,n:vn[i]})),src};
+}
+function locate(g,x,y){
+  if(!g.h.length||!g.v.length)return"—";
+  const vv=g.v.reduce((b,a)=>Math.abs(a.x-x)<Math.abs(b.x-x)?a:b), hh=g.h.reduce((b,a)=>Math.abs(a.y-y)<Math.abs(b.y-y)?a:b);
+  const ox=x-vv.x, oy=y-hh.y; let s=`${vv.n}-${hh.n}`;
+  const f=v=>(v>=0?"+":"")+(v*100).toFixed(0)+"cm";
+  if(Math.abs(ox)>0.005||Math.abs(oy)>0.005)s+=` (${f(ox)}, ${f(oy)})`;
+  return s;
+}
+
+/* ================= table ================= */
+const posCell=(p,r)=>{const d=r?posDetail(r):"";return (/^(Interior|Edge|Corner)$/.test(p)?`<span class="pos ${p}">${p}</span>`:esc(p))+(d?`<span class="pdir">${esc(d)}</span>`:"");};
+const COLS=[
+  {k:"status",t:"Status",c:"c",f:r=>`<span class="st ${r.status}">${r.status==="ok"?"OK":r.status==="rev"?"Review":"Unmatched"}</span>`,s:r=>({ok:0,rev:1,bad:2})[r.status]},
+  {k:"name",t:"Name",f:r=>`<b>${esc(r.name||"—")}</b>`,s:r=>r.name},
+  {k:"type",t:"Type",f:r=>r.type},
+  {k:"mark",t:"Mark",c:"c",f:r=>r.mark},
+  {k:"dims",t:"L × B (mm)",c:"n",f:r=>`${Math.round(r.L*1000)} × ${Math.round(r.B*1000)}`,s:r=>r.L*r.B},
+  {k:"loc",t:"Location",f:r=>esc(r.loc)},
+  {k:"R",t:"Reaction",c:"n",u:true,f:r=>r.R==null?"—":fmt(r.R,2)},
+  {k:"pos",t:"Position",f:r=>posCell(r.pos,r)},
+  {k:"pcode",t:"Punching case",c:"c",f:r=>r.punch?`<b>${esc(r.punch.cs)}</b>${r.punch.changed?" *":""}`:r.pcode?`<b>${esc(r.pcode)}</b>`:"—"},
+  {k:"punch",t:"qp / q all",c:"n",f:r=>r.punch?`<span class="pr ${r.punch.ok?"ok":"bad"}">${f3(r.punch.qp)} / ${f3(r.punch.qall)} ${r.punch.ok?"OK":"NOT OK"}</span>`:"—",s:r=>r.punch?r.punch.qp/r.punch.qall:-1},
+  {k:"area",t:"Area (m²)",c:"n",f:r=>fmt(r.area,4)},
+  {k:"vol",t:"Volume (m³)",c:"n",f:r=>r.vol==null?"—":fmt(r.vol,3)},
+  {k:"pt",t:"SAFE pt",c:"c",f:r=>esc(r.pt||"—")},
+  {k:"dist",t:"Δ (mm)",c:"n",f:r=>r.dist==null?"—":fmt(r.dist*1000,1)},
+  {k:"issues",t:"Notes",cls:"notes",f:r=>`<span class="issues">${esc(r.issues.join(" · "))}</span>${r.info.length?`<span class="info">${r.issues.length?" · ":""}${esc(r.info.join(" · "))}</span>`:""}`,s:r=>r.issues.length}
+];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=(v,d)=>Number(v).toFixed(d);
+function renderFilters(){
+  const n=k=>S.results.filter(r=>k==="all"||r.status===k).length;
+  const F=[["all","","Elements"],["ok","ok","Matched"],["rev","rev","Review"],["bad","bad","Unmatched"]];
+  const sumR=S.results.reduce((a,r)=>a+(r.R||0),0), sumV=S.results.reduce((a,r)=>a+(r.vol||0),0);
+  const hasV=S.results.some(r=>r.vol!=null);
+  $("filters").innerHTML=F.map(([k,c,t])=>`<div class="kpi ${c} ${S.filter===k?"on":""}" data-f="${k}"><div class="v">${n(k)}</div><div class="l">${t}</div></div>`).join("")+
+    `<div class="kpi static"><div class="v">${fmt(sumR,2)}</div><div class="l">Σ Reaction${S.extra.fzU?" ("+esc(S.extra.fzU)+")":""}</div></div>`+
+    `<div class="kpi static"><div class="v">${hasV?fmt(sumV,2):"—"}</div><div class="l">Σ Volume (m³)</div></div>`+
+    `<div class="kpi ${S.results.some(r=>r.punch&&!r.punch.ok)?"bad":"ok"} ${S.filter==="punch"?"on":""}" data-f="punch"><div class="v">${S.results.filter(r=>r.punch&&!r.punch.ok).length}<small style="font-size:12px;color:var(--mut)"> / ${S.results.filter(r=>r.punch).length}</small></div><div class="l">Punching not OK</div></div>`;
+  $("filters").querySelectorAll(".kpi[data-f]").forEach(b=>b.onclick=()=>{S.filter=b.dataset.f;renderFilters();renderTable();});
+}
+function rowsView(){
+  let rows=S.results.filter(r=>S.filter==="all"||(S.filter==="punch"?r.punch&&!r.punch.ok:r.status===S.filter));
+  const nat=(x,y)=>typeof x==="string"||typeof y==="string"?String(x??"").localeCompare(String(y??""),undefined,{numeric:true}):(x>y?1:x<y?-1:0);
+  if(S.sort.k){const c=COLS.find(c=>c.k===S.sort.k);const v=c.s||(r=>r[c.k]);rows=rows.slice().sort((a,b)=>nat(v(a),v(b))*S.sort.dir);}
+  else rows=rows.slice().sort((a,b)=>nat(a.name,b.name));
+  return rows;
+}
+function renderTable(){
+  const th=$("tbl").tHead, tb=$("tbl").tBodies[0];
+  $("tblEmpty").hidden=true;
+  th.innerHTML="<tr>"+COLS.map(c=>`<th data-k="${c.k}" class="${c.c||""}">${c.t}${c.u&&S.extra.fzU?" ("+esc(S.extra.fzU)+")":""}${S.sort.k===c.k?(S.sort.dir>0?" ▲":" ▼"):""}</th>`).join("")+"</tr>";
+  th.querySelectorAll("th").forEach(h=>h.onclick=()=>{const k=h.dataset.k;S.sort=S.sort.k===k?{k,dir:-S.sort.dir}:{k,dir:1};renderTable();});
+  const rows=rowsView();
+  tb.innerHTML=rows.map(r=>`<tr data-id="${r.id}" class="${S.sel===r.id?"sel":""}">`+COLS.map(c=>`<td class="${c.c||""} ${c.cls||""}"${c.k==="issues"?` title="${esc([...r.issues,...r.info].join(" · "))}"`:""}>${c.f(r)}</td>`).join("")+"</tr>").join("");
+  tb.querySelectorAll("tr").forEach(tr=>tr.onclick=()=>select(+tr.dataset.id,"table"));
+  $("tblNote").textContent=`${rows.length} shown · load case ${S.extra.combo}`;
+}
+function select(id,from){
+  S.sel=id;
+  $("tbl").tBodies[0].querySelectorAll("tr").forEach(tr=>tr.classList.toggle("sel",+tr.dataset.id===id));
+  if(from!=="table"){const tr=$("tbl").querySelector(`tr[data-id="${id}"]`);if(tr)tr.scrollIntoView({block:"nearest"});}
+  document.querySelectorAll("#plan .col").forEach(e=>e.classList.toggle("hl",+e.dataset.id===id));
+  showInfo();
+  if(from==="table"&&S.view){const r=S.results[id],svg=$("plan"),bb=svg.getBoundingClientRect(),asp=bb.width&&bb.height?bb.width/bb.height:1.4;
+    const w=Math.max(2.4,Math.max(r.L,r.B)*6); S.view={x:r.cx-w/2,y:-r.cy-w/asp/2,w,h:w/asp}; applyView();}
+  if(from!=="3d")S.focus3=id;
+  drawPerim();
+  if(S.mode==="3d")render3d();
+}
+function showInfo(){
+  const el=$("info"), r=S.results[S.sel];
+  if(!r){el.hidden=true;return;}
+  const u=S.extra.fzU?esc(S.extra.fzU):"";
+  const st=r.status==="ok"?"OK":r.status==="rev"?"Review":"Unmatched";
+  const row=(k,v)=>`<dt>${k}</dt><dd>${v}</dd>`;
+  el.innerHTML=`<div class="ch"><b>${esc(r.name||"?")}</b><span class="st ${r.status}">${st}</span><span class="sp"></span><button class="x" title="Close">×</button></div>
+    <div class="big">${r.R==null?"—":fmt(r.R,2)}<small>${u} · ${esc(S.extra.combo)}</small></div>
+    <dl>${row("Type",`${esc(r.type)} · ${esc(r.mark)}`)}${row("Size",`${Math.round(r.L*1000)} × ${Math.round(r.B*1000)} mm`)}
+      ${row("Position",posCell(r.pos,r))}${row("Punching case",r.punch?`<b>${esc(r.punch.cs)}</b>${r.punch.changed?` <span class="srcw">(workbook; tool: ${esc(r.pcode)})</span>`:""}`:r.pcode?`<b>${esc(r.pcode)}</b>`:"—")}
+      ${row("Location",esc(r.loc))}${row("SAFE point",esc(r.pt||"—"))}
+      ${row("Area / Volume",`${fmt(r.area,3)} m² / ${r.vol==null?"—":fmt(r.vol,3)+" m³"}`)}</dl>
+    ${r.issues.length?`<div class="warn">${esc(r.issues.join(" · "))}</div>`:""}
+    ${punchHtml(r)}`;
+  el.hidden=false;
+  el.querySelector(".x").onclick=()=>{S.sel=null;el.hidden=true;document.querySelectorAll("#tbl tr.sel").forEach(t=>t.classList.remove("sel"));document.querySelectorAll("#plan .col.hl").forEach(e=>e.classList.remove("hl"));const p=$("plan").querySelector("#perim");if(p)p.remove();if(S.mode==="3d")render3d();};
+}
+// critical perimeter of the selected column: cut sides red, others blue dashed
+function drawPerim(){
+  const svg=$("plan"),g=svg.querySelector("g"); if(!g)return;
+  const old=svg.querySelector("#perim"); if(old)old.remove();
+  const r=S.results[S.sel]; if(!r||(!r.sides&&!r.punch))return;
+  const NS="http://www.w3.org/2000/svg", sw=Math.max(S.view.w,S.view.h)/900;
+  const G=document.createElementNS(NS,"g");G.id="perim";
+  const pr=punchRect(r);
+  if(pr){
+    const C=pr.corners;
+    for(let k=0;k<4;k++){const a=C[k],b=C[(k+1)%4],free=pr.free.has(k);
+      const pl=document.createElementNS(NS,"line");pl.setAttribute("x1",a.x);pl.setAttribute("y1",a.y);pl.setAttribute("x2",b.x);pl.setAttribute("y2",b.y);
+      pl.setAttribute("stroke",free?"#d00":"#0b63b6");pl.setAttribute("stroke-width",free?2.5:2);pl.setAttribute("vector-effect","non-scaling-stroke");if(free)pl.setAttribute("stroke-dasharray","6 4");G.appendChild(pl);}
+    const lab=(a,b,txt)=>{const t=document.createElementNS(NS,"text");const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;t.setAttribute("x",mx);t.setAttribute("y",-my);t.setAttribute("transform","scale(1,-1)");
+      t.setAttribute("text-anchor","middle");t.setAttribute("font-size",Math.max(S.view.w,S.view.h)/60);t.setAttribute("font-family","Segoe UI,Arial");t.setAttribute("fill","#0b63b6");
+      t.setAttribute("paint-order","stroke");t.setAttribute("stroke","#fff");t.setAttribute("stroke-width",Math.max(S.view.w,S.view.h)/300);t.textContent=txt;G.appendChild(t);};
+    // L runs along the short side (B direction = v), T along the long side (u)
+    lab(C[0],C[3],`L ${(pr.Lm*100).toFixed(1)}`); lab(C[0],C[1],`T ${(pr.Tm*100).toFixed(1)}`);
+    g.appendChild(G); return;
+  }
+  for(const sd of r.sides){
+    const pl=document.createElementNS(NS,"polyline");pl.setAttribute("points",sd.pts.map(p=>`${p.x},${p.y}`).join(" "));
+    pl.setAttribute("fill","none");pl.setAttribute("stroke",sd.cause?"#d00":"#0b63b6");pl.setAttribute("stroke-width",sd.cause?3:1.6);pl.setAttribute("vector-effect","non-scaling-stroke");
+    if(!sd.cause)pl.setAttribute("stroke-dasharray","5 3");
+    G.appendChild(pl);
+  }
+  g.appendChild(G);
+}
+
+/* ================= plan (SVG) ================= */
+const NS="http://www.w3.org/2000/svg";
+function bounds(){
+  let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;const add=(x,y)=>{x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);};
+  for(const s of S.extra.slabs)s.forEach(p=>add(p.x,p.y));
+  for(const r of S.results){add(r.cx,r.cy);}
+  if(S.extra.grid&&x0!==Infinity){S.extra.grid.h.forEach(g=>add(x0,g.y));S.extra.grid.v.forEach(g=>add(g.x,y0));}
+  if(x0===Infinity)return{x0:0,y0:0,x1:10,y1:10};
+  const m=Math.max(x1-x0,y1-y0)*0.06+0.5;return{x0:x0-m,y0:y0-m,x1:x1+m,y1:y1+m};
+}
+function renderPlan(){ setTimeout(drawPerim,0);
+  const svg=$("plan"); svg.innerHTML="";
+  const b=bounds(); if(!S.view)S.view={x:b.x0,y:-b.y1,w:b.x1-b.x0,h:b.y1-b.y0};
+  applyView();
+  const g=document.createElementNS(NS,"g");g.setAttribute("transform","scale(1,-1)");svg.appendChild(g);
+  const sw=Math.max(S.view.w,S.view.h)/900;
+  const st=document.createElementNS(NS,"style");
+  st.textContent=`.grid{stroke:#c9ced6;stroke-dasharray:${sw*6} ${sw*4};stroke-width:${sw}}
+  .slab{fill:#eef2f7;stroke:#8a94a6;stroke-width:${sw*1.5}}.open{fill:#fff;stroke:#8a94a6;stroke-width:${sw*1.2}}.inner{fill:none;stroke:#8a94a6;stroke-dasharray:${sw*4} ${sw*3};stroke-width:${sw}}
+  .col{fill:#5b6b84;stroke:#2a3444;stroke-width:1px;vector-effect:non-scaling-stroke;cursor:pointer}.col.rev{fill:#e0a33a}.col.bad{fill:#d9534f}
+  .col.hl{fill:#ff7a00!important;stroke:#000;stroke-width:${sw*2.5}}
+  .gl{font-size:${sw*14}px;fill:#8a94a6;font-family:Arial}.cl{font-size:${sw*11}px;fill:#1d2330;font-family:Arial;pointer-events:none}`;
+  svg.appendChild(st);
+  const poly=(pts,cls)=>{const e=document.createElementNS(NS,"polygon");e.setAttribute("points",pts.map(p=>`${p.x},${p.y}`).join(" "));e.setAttribute("class",cls);g.appendChild(e);return e;};
+  S.extra.slabs.forEach(s=>poly(s,"slab"));S.extra.opens.forEach(o=>poly(o,"open"));(S.extra.notOpen||[]).forEach(o=>poly(o,"inner"));
+  if(S.extra.grid){const bb=b;
+    for(const h of S.extra.grid.h){const l=document.createElementNS(NS,"line");l.setAttribute("x1",bb.x0);l.setAttribute("x2",bb.x1);l.setAttribute("y1",h.y);l.setAttribute("y2",h.y);l.setAttribute("class","grid");g.appendChild(l);label(bb.x1-sw*10,h.y+sw*4,h.n,"gl");}
+    for(const v of S.extra.grid.v){const l=document.createElementNS(NS,"line");l.setAttribute("y1",bb.y0);l.setAttribute("y2",bb.y1);l.setAttribute("x1",v.x);l.setAttribute("x2",v.x);l.setAttribute("class","grid");g.appendChild(l);label(v.x,bb.y1,v.n,"gl");}}
+  for(const r of S.results){
+    let e;
+    if(r.c.kind==="circle"){e=document.createElementNS(NS,"circle");e.setAttribute("cx",r.c.x);e.setAttribute("cy",r.c.y);e.setAttribute("r",r.c.r);g.appendChild(e);}
+    else e=poly(r.c.pts,"");
+    e.setAttribute("class","col "+(r.status==="ok"?"":r.status)+(S.sel===r.id?" hl":""));e.dataset.id=r.id;
+    e.addEventListener("click",ev=>{ev.stopPropagation();select(r.id,"plan");});
+    label(r.cx,r.cy+Math.max(r.L,r.B)/2+sw*6,r.name||"?","cl");
+  }
+  function label(x,y,s,cls){const t=document.createElementNS(NS,"text");t.setAttribute("x",x);t.setAttribute("y",-y);t.setAttribute("transform","scale(1,-1)");t.setAttribute("text-anchor","middle");t.setAttribute("class",cls);t.textContent=s;g.appendChild(t);}
+}
+function applyView(){const v=S.view;$("plan").setAttribute("viewBox",`${v.x} ${v.y} ${v.w} ${v.h}`);}
+function centerOn(x,y){if(!S.view)return;S.view.x=x-S.view.w/2;S.view.y=-y-S.view.h/2;applyView();}
+(function panZoom(){
+  const svg=$("plan"); const ptrs=new Map(); let last=null, pinch=null;
+  const toWorld=(cx,cy)=>{const r=svg.getBoundingClientRect(),v=S.view,s=Math.max(v.w/r.width,v.h/r.height);
+    const ox=(r.width*s-v.w)/2, oy=(r.height*s-v.h)/2; return{x:v.x-ox+(cx-r.left)*s,y:v.y-oy+(cy-r.top)*s,s};};
+  const zoom=(f,cx,cy)=>{const w=toWorld(cx,cy),v=S.view;v.x=w.x-(w.x-v.x)*f;v.y=w.y-(w.y-v.y)*f;v.w*=f;v.h*=f;applyView();};
+  svg.addEventListener("wheel",e=>{if(!S.view)return;e.preventDefault();zoom(e.deltaY>0?1.15:1/1.15,e.clientX,e.clientY);},{passive:false});
+  svg.addEventListener("pointerdown",e=>{ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});if(ptrs.size===1)last={x:e.clientX,y:e.clientY};});
+  svg.addEventListener("pointermove",e=>{if(!S.view||!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(ptrs.size===2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch)zoom(pinch/d,(a.x+b.x)/2,(a.y+b.y)/2);pinch=d;return;}
+    if(last){const s=toWorld(0,0).s;S.view.x-=(e.clientX-last.x)*s;S.view.y-=(e.clientY-last.y)*s;applyView();last={x:e.clientX,y:e.clientY};}});
+  const up=e=>{ptrs.delete(e.pointerId);pinch=null;last=ptrs.size===1?[...ptrs.values()][0]:null;};
+  svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);
+  svg.addEventListener("dblclick",()=>{S.view=null;renderPlan();});
+})();
+
+
+/* ================= 3D view (SVG, orthographic, painter's algorithm) ================= */
+S.mode="plan";
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{
+  S.mode=b.dataset.v;document.querySelectorAll(".seg button").forEach(x=>x.classList.toggle("on",x===b));
+  $("plan").toggleAttribute("hidden",S.mode!=="plan");$("v3d").toggleAttribute("hidden",S.mode!=="3d");
+  $("viewNote").textContent=S.mode==="3d"?"Drag orbit · Shift-drag pan · Wheel zoom":"Drag pan · Wheel zoom · Double-click fit";
+  if(S.mode==="3d")render3d();
+});
+function render3d(){
+  const svg=$("v3d"); if(!S.results.length){svg.innerHTML="";return;}
+  const X=S.extra, H=(+$("hFloor").value||3), T=0.25; // slab thickness for display
+  const pts=[...X.slabs.flat(),...S.results.map(r=>({x:r.cx,y:r.cy}))];
+  const x0=Math.min(...pts.map(p=>p.x)),x1=Math.max(...pts.map(p=>p.x)),y0=Math.min(...pts.map(p=>p.y)),y1=Math.max(...pts.map(p=>p.y));
+  const cx=(x0+x1)/2,cy=(y0+y1)/2,span=Math.max(x1-x0,y1-y0,1);
+  if(!S.cam3)S.cam3={yaw:-35*Math.PI/180,pitch:32*Math.PI/180,zoom:1,px:0,py:0};
+  const C=S.cam3,cy_=Math.cos(C.yaw),sy=Math.sin(C.yaw),cp=Math.cos(C.pitch),sp=Math.sin(C.pitch);
+  const P=(x,y,z)=>{const X1=(x-cx)*cy_-(y-cy)*sy, Y1=(x-cx)*sy+(y-cy)*cy_;return{u:X1,v:-(Y1*sp+z*cp),d:Y1*cp-z*sp};};
+  const light={x:-0.4,y:-0.6,z:0.7};
+  const shade=(nx,ny,nz,base)=>{const l=Math.hypot(light.x,light.y,light.z),k=Math.max(0,(nx*light.x+ny*light.y+nz*light.z)/l);const f=0.55+0.45*k;
+    const c=parseInt(base.slice(1),16);return `rgb(${Math.round((c>>16&255)*f)},${Math.round((c>>8&255)*f)},${Math.round((c&255)*f)})`;};
+  const faces=[];
+  const prism=(ring,zTop,zBot,base,id,extra)=>{
+    const n=ring.length; let A=0;for(let i=0;i<n;i++){const a=ring[i],b=ring[(i+1)%n];A+=a.x*b.y-b.x*a.y;} const ccw=A>0;
+    for(let i=0;i<n;i++){const a=ring[i],b=ring[(i+1)%n];let nx=b.y-a.y,ny=-(b.x-a.x);if(!ccw){nx=-nx;ny=-ny;}const l=Math.hypot(nx,ny)||1;
+      const q=[P(a.x,a.y,zTop),P(b.x,b.y,zTop),P(b.x,b.y,zBot),P(a.x,a.y,zBot)];
+      faces.push({q,fill:shade(nx/l,ny/l,0,base),id,cls:extra});}
+    faces.push({q:ring.map(p=>P(p.x,p.y,zTop)),fill:shade(0,0,1,base),id,cls:extra,top:true});
+    faces.push({q:ring.map(p=>P(p.x,p.y,zBot)).reverse(),fill:shade(0,0,-1,base),id,cls:extra});
+  };
+  const col={ok:"#6b7c93",rev:"#e0a33a",bad:"#d9534f"};
+  for(const r of S.results){
+    const ring=r.c.kind==="circle"?Array.from({length:20},(_,i)=>({x:r.c.x+r.c.r*Math.cos(i*Math.PI/10),y:r.c.y+r.c.r*Math.sin(i*Math.PI/10)})):r.c.pts;
+    prism(ring,0,-H,S.sel===r.id?"#ff7a00":col[r.status],r.id,"col3");
+  }
+  // depth sort columns (far → near)
+  const dep=f=>f.q.reduce((s,p)=>s+p.d,0)/f.q.length;
+  faces.sort((a,b)=>dep(b)-dep(a));
+  // slab: translucent plate drawn over columns, with openings as holes
+  const ring2d=(ring,z)=>ring.map(p=>P(p.x,p.y,z));
+  const pathOf=rings=>rings.map(r=>"M"+r.map(p=>`${p.u.toFixed(4)},${p.v.toFixed(4)}`).join("L")+"Z").join("");
+  const slabTop=[...X.slabs.map(s=>ring2d(s,T)),...X.opens.map(o=>ring2d(o,T))];
+  const slabBot=[...X.slabs.map(s=>ring2d(s,0)),...X.opens.map(o=>ring2d(o,0))];
+  // view box
+  const all=faces.flatMap(f=>f.q).concat(slabTop.flat());
+  const u0=Math.min(...all.map(p=>p.u)),u1=Math.max(...all.map(p=>p.u)),v0=Math.min(...all.map(p=>p.v)),v1=Math.max(...all.map(p=>p.v));
+  if(S.focus3!=null&&S.results[S.focus3]){const fr=S.results[S.focus3],fp=P(fr.cx,fr.cy,0);C.zoom=Math.max(C.zoom,9);C.px=fp.u-(u0+u1)/2;C.py=fp.v-(v0+v1)/2;S.focus3=null;}
+  const m=span*0.08,w=(u1-u0+2*m)/C.zoom,h=(v1-v0+2*m)/C.zoom;
+  svg.setAttribute("viewBox",`${(u0+u1)/2-w/2+C.px} ${(v0+v1)/2-h/2+C.py} ${w} ${h}`);
+  const sw=span/700;
+  let out=`<g stroke-linejoin="round">`;
+  out+=`<path d="${pathOf(slabBot)}" fill="#c9d3df" fill-opacity=".35" fill-rule="evenodd" pointer-events="none" stroke="#7b8794" stroke-width="${sw}"/>`;
+  for(const f of faces) out+=`<polygon class="f3" data-id="${f.id}" points="${f.q.map(p=>`${p.u.toFixed(4)},${p.v.toFixed(4)}`).join(" ")}" fill="${f.fill}" stroke="#2a3444" stroke-opacity=".55" stroke-width="${sw*0.8}"/>`;
+  // slab edges (vertical sides) + top
+  for(const s of X.slabs) for(let i=0;i<s.length;i++){const a=s[i],b=s[(i+1)%s.length];const q=[P(a.x,a.y,T),P(b.x,b.y,T),P(b.x,b.y,0),P(a.x,a.y,0)];
+    out+=`<polygon points="${q.map(p=>`${p.u.toFixed(4)},${p.v.toFixed(4)}`).join(" ")}" fill="#9fb0c3" fill-opacity=".35" stroke="none" pointer-events="none"/>`;}
+  out+=`<path d="${pathOf(slabTop)}" fill="#dbe3ec" fill-opacity=".42" fill-rule="evenodd" pointer-events="none" stroke="#52606d" stroke-width="${sw*1.2}"/>`;
+  // labels at column tops (above slab) with reaction
+  for(const r of S.results){const p=P(r.cx,r.cy,T+0.02);
+    const t=`${r.name||"?"}`;
+    out+=`<text x="${p.u}" y="${p.v-sw*6}" text-anchor="middle" font-family="Segoe UI,Arial" font-size="${sw*15}" fill="${S.sel===r.id?"#c2410c":"#1f2933"}" font-weight="${S.sel===r.id?700:600}" paint-order="stroke" stroke="#fff" stroke-width="${sw*2.5}" style="pointer-events:none">${esc(t)}</text>`;}
+  // punching critical section of the selected column: vertical band through the slab, free sides in red
+  const rs=S.results[S.sel], pr=rs&&punchRect(rs);
+  if(pr){const Cc=pr.corners;
+    for(let k=0;k<4;k++){const a=Cc[k],b=Cc[(k+1)%4],free=pr.free.has(k);
+      const q=[P(a.x,a.y,T),P(b.x,b.y,T),P(b.x,b.y,0),P(a.x,a.y,0)].map(p=>`${p.u.toFixed(4)},${p.v.toFixed(4)}`).join(" ");
+      out+=free?`<polygon points="${q}" fill="none" stroke="#d00" stroke-width="${sw*1.6}" stroke-dasharray="${sw*5} ${sw*3}" pointer-events="none"/>`
+               :`<polygon points="${q}" fill="#0b63b6" fill-opacity=".28" stroke="#0b63b6" stroke-width="${sw*1.2}" pointer-events="none"/>`;}
+    const lab=(a,b,txt)=>{const p=P((a.x+b.x)/2,(a.y+b.y)/2,T+0.05);out+=`<text x="${p.u}" y="${p.v-sw*4}" text-anchor="middle" font-family="Segoe UI,Arial" font-size="${sw*7}" font-weight="600" fill="#0b63b6" paint-order="stroke" stroke="#fff" stroke-width="${sw*2.5}" pointer-events="none">${txt}</text>`;};
+    // label each dimension on a working (non-free) side, pushed outward from the perimeter
+    const cxm=(Cc[0].x+Cc[2].x)/2, cym=(Cc[0].y+Cc[2].y)/2;
+    const side=(k)=>{const a=Cc[k],b=Cc[(k+1)%4],mx=(a.x+b.x)/2,my=(a.y+b.y)/2,nx=mx-cxm,ny=my-cym,l=Math.hypot(nx,ny)||1;return{x:mx+nx/l*0.28,y:my+ny/l*0.28,free:pr.free.has(k)};};
+    const choose=(i,j)=>{const A=side(i),B=side(j);if(A.free!==B.free)return A.free?B:A;return P(A.x,A.y,T).d<P(B.x,B.y,T).d?A:B;};
+    const labAt=(q,txt)=>{const p=P(q.x,q.y,T+0.03);out+=`<text x="${p.u}" y="${p.v}" text-anchor="middle" font-family="Segoe UI,Arial" font-size="${sw*7}" font-weight="600" fill="#0b63b6" paint-order="stroke" stroke="#fff" stroke-width="${sw*2.5}" pointer-events="none">${txt}</text>`;};
+    labAt(choose(3,1),`L ${(pr.Lm*100).toFixed(1)}`); labAt(choose(0,2),`T ${(pr.Tm*100).toFixed(1)}`);
+  }
+  out+="</g>";
+  svg.innerHTML=out;
+  // pick targets: each column's axis (top and bottom centre) in view coordinates
+  S.pick3=S.results.map(r=>({id:r.id,a:P(r.cx,r.cy,0),b:P(r.cx,r.cy,-H)}));
+}
+(function orbit(){
+  const svg=$("v3d"); const ptrs=new Map(); let last=null,pinch=null,mode=null,moved=0;
+  svg.addEventListener("contextmenu",e=>e.preventDefault());
+  svg.addEventListener("wheel",e=>{if(!S.cam3)return;e.preventDefault();S.cam3.zoom*=e.deltaY>0?1/1.15:1.15;render3d();},{passive:false});
+  svg.addEventListener("pointerdown",e=>{ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;S._dragged=false;
+    mode=(e.button===2||e.shiftKey)?"pan":"orbit";last={x:e.clientX,y:e.clientY};});
+  svg.addEventListener("pointermove",e=>{if(!S.cam3||!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(ptrs.size===2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+      if(pinch){S.cam3.zoom*=d/pinch.d;const k=svg.viewBox.baseVal.width/svg.getBoundingClientRect().width;S.cam3.px-=(mx-pinch.mx)*k;S.cam3.py-=(my-pinch.my)*k;render3d();}
+      pinch={d,mx,my};S._dragged=true;return;}
+    const dx=e.clientX-last.x,dy=e.clientY-last.y;moved+=Math.abs(dx)+Math.abs(dy);if(moved>4)S._dragged=true;
+    if(mode==="pan"){const k=svg.viewBox.baseVal.width/svg.getBoundingClientRect().width;S.cam3.px-=dx*k;S.cam3.py-=dy*k;}
+    else{S.cam3.yaw+=dx*0.008;S.cam3.pitch=Math.max(-1.4,Math.min(1.5,S.cam3.pitch+dy*0.008));}
+    last={x:e.clientX,y:e.clientY};render3d();});
+  const up=e=>{ptrs.delete(e.pointerId);pinch=null;if(ptrs.size===1){last=[...ptrs.values()][0];}};
+  svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);
+  svg.addEventListener("dblclick",()=>{S.cam3=null;render3d();});
+  // tap/click: nearest column axis within ~28 px
+  svg.addEventListener("click",e=>{
+    if(S._dragged||!S.pick3)return;
+    const m=svg.getScreenCTM(); if(!m)return; const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());
+    const k=svg.viewBox.baseVal.width/svg.getBoundingClientRect().width;
+    let best=null;
+    for(const t of S.pick3){const dx=t.b.u-t.a.u,dy=t.b.v-t.a.v,l=dx*dx+dy*dy;let q=l?((pt.x-t.a.u)*dx+(pt.y-t.a.v)*dy)/l:0;q=Math.max(0,Math.min(1,q));
+      const d=Math.hypot(pt.x-(t.a.u+q*dx),pt.y-(t.a.v+q*dy));if(!best||d<best.d)best={id:t.id,d};}
+    if(best&&best.d<=28*k)select(best.id,"3d");
+  });
+})();
+
+
+/* ================= design workbook: fill Reaction + Punching sheets in place ================= */
+const W={files:null,order:null,name:"",wb:null};
+const NSM="http://schemas.openxmlformats.org/spreadsheetml/2006/main";
+const colNum=l=>{let n=0;for(const ch of l)n=n*26+ch.charCodeAt(0)-64;return n;};
+const colLet=n=>{let s="";while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26);}return s;};
+async function openDesign(file){
+  const buf=await file.arrayBuffer(); const files=await unzip(buf);
+  const dec=new TextDecoder(),dp=new DOMParser(),x=p=>dp.parseFromString(dec.decode(files[p]),"application/xml");
+  const wbx=x("xl/workbook.xml"),rels=x("xl/_rels/workbook.xml.rels"),rm={};
+  for(const r of rels.getElementsByTagName("Relationship"))rm[r.getAttribute("Id")]=r.getAttribute("Target");
+  const sheets={};
+  for(const sh of wbx.getElementsByTagName("sheet")){const rid=sh.getAttribute("r:id")||sh.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships","id");
+    let t=(rm[rid]||"").replace(/^\//,"");if(!t.startsWith("xl/"))t="xl/"+t;sheets[sh.getAttribute("name")]=t;}
+  const ss=[];if(files["xl/sharedStrings.xml"])for(const si of x("xl/sharedStrings.xml").getElementsByTagName("si"))ss.push([...si.getElementsByTagName("t")].map(t=>t.textContent).join(""));
+  W.files=files;W.name=file.name;W.sheets=sheets;W.ss=ss;W.dom={};
+  const reacName=Object.keys(sheets).find(n=>/^\s*reaction\s*$/i.test(n));
+  if(!reacName)throw new Error('no sheet named "Reaction"');
+  W.reac=reacName;
+  // floors: row 4 headers between "Col Model" and "Total Reaction"
+  const R=readGrid(reacName,1,8);
+  const hdr=R[4]||{}; const floors=[];
+  for(const [col,v] of Object.entries(hdr)){const n=colNum(col);if(n>=3&&n<=9&&v&&typeof v.v==="string"&&!/total/i.test(v.v))floors.push({name:v.v.trim(),col});}
+  W.floors=floors.map(f=>{
+    const sec=Object.entries(hdr).find(([c,v])=>typeof v.v==="string"&&new RegExp("^\\s*"+f.name.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\s+section\\s*$","i").test(v.v));
+    const pun=Object.keys(sheets).find(n=>new RegExp("^\\s*"+f.name.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\s+punching","i").test(n));
+    return{...f,secB:sec?sec[0]:null,secH:sec?colLet(colNum(sec[0])+1):null,punch:pun||null};});
+  return W;
+}
+function sheetDom(name){
+  if(W.dom[name])return W.dom[name];
+  const p=W.sheets[name];const d=new DOMParser().parseFromString(new TextDecoder().decode(W.files[p]),"application/xml");
+  W.dom[name]=d;return d;
+}
+// read cells {row:{col:{v,f}}} for rows r0..r1 (r1 = Infinity for all)
+function readGrid(name,r0,r1){
+  const d=sheetDom(name),out={};
+  for(const row of d.getElementsByTagNameNS(NSM,"row")){const rn=+row.getAttribute("r");if(rn<r0||rn>r1)continue;const o={};
+    for(const c of row.getElementsByTagNameNS(NSM,"c")){const ref=c.getAttribute("r"),col=/^[A-Z]+/.exec(ref)[0],t=c.getAttribute("t");
+      const f=c.getElementsByTagNameNS(NSM,"f")[0],v=c.getElementsByTagNameNS(NSM,"v")[0];
+      let val=null;if(t==="s"&&v)val=W.ss[+v.textContent];else if(t==="inlineStr")val=[...c.getElementsByTagNameNS(NSM,"t")].map(z=>z.textContent).join("");else if(v){val=t==="str"||t==="b"?v.textContent:Number(v.textContent);}
+      o[col]={v:val,f:f?(f.textContent||"(shared)"):null};}
+    out[rn]=o;}
+  return out;
+}
+function setCell(name,ref,val){ // returns "written" | "formula"
+  const d=sheetDom(name),sd=d.getElementsByTagNameNS(NSM,"sheetData")[0];
+  const m=/^([A-Z]+)(\d+)$/.exec(ref),rn=+m[2],cn=colNum(m[1]);
+  let row=[...sd.getElementsByTagNameNS(NSM,"row")].find(r=>+r.getAttribute("r")===rn);
+  if(!row){row=d.createElementNS(NSM,"row");row.setAttribute("r",rn);const nxt=[...sd.getElementsByTagNameNS(NSM,"row")].find(r=>+r.getAttribute("r")>rn);sd.insertBefore(row,nxt||null);}
+  let c=[...row.getElementsByTagNameNS(NSM,"c")].find(z=>z.getAttribute("r")===ref);
+  if(c&&c.getElementsByTagNameNS(NSM,"f").length)return"formula";
+  if(!c){c=d.createElementNS(NSM,"c");c.setAttribute("r",ref);const nxt=[...row.getElementsByTagNameNS(NSM,"c")].find(z=>colNum(/^[A-Z]+/.exec(z.getAttribute("r"))[0])>cn);row.insertBefore(c,nxt||null);}
+  while(c.firstChild)c.removeChild(c.firstChild);
+  if(typeof val==="number"){c.removeAttribute("t");const v=d.createElementNS(NSM,"v");v.textContent=String(val);c.appendChild(v);}
+  else{c.setAttribute("t","inlineStr");const is=d.createElementNS(NSM,"is"),t=d.createElementNS(NSM,"t");t.textContent=String(val);is.appendChild(t);c.appendChild(is);}
+  return"written";
+}
+function buildFilled(){
+  const enc=new TextEncoder(),ser=new XMLSerializer(),dec=new TextDecoder();
+  for(const [name,d] of Object.entries(W.dom)){let xml=ser.serializeToString(d);if(!xml.startsWith("<?xml"))xml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'+xml;W.files[W.sheets[name]]=enc.encode(xml);}
+  // recalculate everything when the file is opened
+  let wb=dec.decode(W.files["xl/workbook.xml"]);
+  if(/<calcPr\b/.test(wb))wb=wb.replace(/<calcPr\b([^>]*?)\s*(\/?)>/,(m,a,sl)=>`<calcPr${a.replace(/\sfullCalcOnLoad="[^"]*"/,"")} fullCalcOnLoad="1"${sl?"/":""}>`);
+  else if(/<\/definedNames>/.test(wb))wb=wb.replace(/<\/definedNames>/,'</definedNames><calcPr fullCalcOnLoad="1"/>');
+  else wb=wb.replace(/<\/sheets>/,'</sheets><calcPr fullCalcOnLoad="1"/>');
+  W.files["xl/workbook.xml"]=enc.encode(wb);
+  return zipStore(Object.entries(W.files).filter(([n,d])=>d).map(([name,data])=>({name,data})));
+}
+function fillWorkbook(){
+  const fl=W.floors[+$("wFloor").value]; const rep={written:[],kept:[],skipped:[],missing:[]};
+  const byNo=new Map(S.results.filter(r=>/^\d+$/.test(String(r.name).trim())).map(r=>[+r.name,r]));
+  const grid=readGrid(W.reac,6,Infinity);
+  const rowOfNo=new Map();
+  for(const [rn,o] of Object.entries(grid)){const a=o.A&&o.A.v;if(typeof a==="number")rowOfNo.set(a,+rn);}
+  const put=(sheet,ref,val,what,no)=>{const st=setCell(sheet,ref,val);(st==="written"?rep.written:rep.skipped).push({no,what,ref:`${sheet.trim()}!${ref}`,val,why:st==="formula"?"cell holds a formula":""});};
+  for(const [no,r] of byNo){
+    const rn=rowOfNo.get(no); if(!rn){rep.missing.push({no,why:"No row with this No. in the Reaction sheet"});continue;}
+    if(r.R!=null)put(W.reac,`${fl.col}${rn}`,+r.R.toFixed(4),`${fl.name} reaction`,no);
+    else rep.missing.push({no,why:"No reaction in this run — cell left as it was"});
+    const g=grid[rn]||{};
+    const curB=g.B?g.B.v:null;
+    if(!(g.B&&g.B.f)&&r.mark&&(curB==null||curB===""||curB===0))put(W.reac,`B${rn}`,r.mark,"Col Model",no);
+    if(fl.secB){put(W.reac,`${fl.secB}${rn}`,Math.round(r.B*100),"B (cm)",no);put(W.reac,`${fl.secH}${rn}`,Math.round(r.L*100),"H (cm)",no);}
+  }
+  for(const [no] of rowOfNo) if(!byNo.has(no)) rep.missing.push({no,why:"Not in this plan — row left as it was"});
+  if(fl.punch){
+    const pg=readGrid(fl.punch,1,Infinity);
+    for(const [prn,o] of Object.entries(pg)){
+      const m=o.A&&o.A.f&&/Reaction!\$?A\$?(\d+)/i.exec(o.A.f); if(!m)continue;
+      const rrow=+m[1]; const no=[...rowOfNo].find(([n,r])=>r===rrow); if(!no)continue; const r=byNo.get(no[0]); if(!r||!r.pcode)continue;
+      const cur=o.F?o.F.v:null;
+      if(r.status!=="ok"&&cur){rep.kept.push({no:no[0],ref:`${fl.punch.trim()}!F${prn}`,val:cur,tool:r.pcode,why:r.issues.join(" · ")});continue;}
+      if(r.pcode==="review"){rep.kept.push({no:no[0],ref:`${fl.punch.trim()}!F${prn}`,val:cur||"(empty)",tool:"review",why:"Tool could not decide"});continue;}
+      put(fl.punch,`F${prn}`,r.pcode,"Punching case",no[0]);
+    }
+  }
+  const byN=(x,y)=>(+x.no||0)-(+y.no||0); rep.written.sort(byN);rep.kept.sort(byN);rep.missing.sort(byN);rep.skipped.sort(byN);
+  return rep;
+}
+function reportHtml(rep,fl){
+  const t=(rows,cols)=>rows.length?`<table><thead><tr>${cols.map(c=>`<th>${c[0]}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td>${esc(c[1](r))}</td>`).join("")}</tr>`).join("")}</tbody></table>`:'<div class="hint">None.</div>';
+  return `<div class="hint">Floor: <b>${esc(fl.name)}</b> · reaction column ${fl.col}${fl.secB?` · section ${fl.secB}/${fl.secH}`:" · section columns not found (B/H not written)"} · punching sheet: ${fl.punch?esc(fl.punch.trim()):"not found (Case not written)"} · load case ${esc(S.extra.combo)}</div>
+  <h4>Kept as in the workbook — please check (${rep.kept.length})</h4>${t(rep.kept,[["No.",r=>r.no],["Cell",r=>r.ref],["Workbook value",r=>r.val],["Tool says",r=>r.tool],["Why",r=>r.why]])}
+  <h4>Not written (${rep.skipped.length+rep.missing.length})</h4>${t([...rep.skipped.map(r=>({no:r.no,why:`${r.what} → ${r.ref}: ${r.why}`})),...rep.missing],[["No.",r=>r.no],["Reason",r=>r.why]])}
+  <h4>Written (${rep.written.length})</h4>${t(rep.written,[["No.",r=>r.no],["What",r=>r.what],["Cell",r=>r.ref],["Value",r=>r.val]])}`;
+}
+$("fWb").addEventListener("change",async ev=>{
+  const f=ev.target.files[0];if(!f)return;
+  try{await openDesign(f);$("fnW").textContent=f.name;$("fbW").classList.add("loaded");
+    // floor: guessed from the DXF / SAFE file names (e.g. "... Ground Slab.dxf"), else the first floor with a punching sheet
+    const names=`${S.fileNames.dxf||""} ${S.fileNames.xlsx||""}`.toLowerCase();
+    let fi=W.floors.findIndex(x=>names.includes(x.name.toLowerCase()));
+    const byName=fi>=0; if(fi<0)fi=Math.max(0,W.floors.findIndex(x=>x.punch));
+    fillSelect($("wFloor"),W.floors.map((x,i)=>({v:i,t:`${x.name}${x.punch?"":" (no punching sheet)"}`})),fi);
+    $("wFloor").disabled=false;$("btnFill").disabled=!S.results.length;
+    $("wHint").textContent=byName?`Floor "${W.floors[fi].name}" taken from the file name — change it if wrong.`:`Floor not found in the file names — "${W.floors[fi].name}" chosen; change it if wrong.`;
+    if(S.results.length){refreshPunch();$("btnFill").click();}}
+  catch(e){$("wHint").textContent="This workbook does not have the expected layout: "+e.message;$("btnFill").disabled=true;}
+});
+$("btnFill").addEventListener("click",async()=>{
+  if(!W.files||!S.results.length)return;
+  const b=$("btnFill"), old=b.textContent; b.disabled=true; b.textContent="Filling…"; $("runStatus").textContent="Filling the design workbook…";
+  await new Promise(r=>setTimeout(r,30));
+  try{
+  const f=$("fWb").files[0]; await openDesign(f); // fresh copy every time
+  const fl=W.floors[+$("wFloor").value]; const rep=fillWorkbook();
+  W.blob=buildFilled(); W.outName=W.name.replace(/\.xlsx$/i,"")+` - ${fl.name} filled.xlsx`;
+  $("fillBody").innerHTML=reportHtml(rep,fl); $("fillDlg").hidden=false; $("runStatus").textContent=`Design workbook filled for ${fl.name}.`;
+  }catch(e){$("runStatus").textContent="Could not fill the workbook: "+e.message;}
+  finally{b.disabled=false;b.textContent=old;}
+});
+function refreshPunch(){computePunch();renderFilters();renderTable();if(S.sel!=null)showInfo();if(S.mode==="3d")render3d();else drawPerim();}
+$("wFloor").addEventListener("change",()=>{if(S.results.length){refreshPunch();$("wHint").textContent=`Floor set to "${W.floors[+$("wFloor").value].name}".`;}});
+for(const id of ["pFcu","pGc","pFac","pDed","pCap"])$(id).addEventListener("change",()=>{if(S.results.length)refreshPunch();});
+$("fillX").onclick=()=>{$("fillDlg").hidden=true;};
+$("fillSave").onclick=()=>{if(W.blob)saveFile(W.outName,W.blob);};
+
+
+/* ================= punching check (same formulas as the design workbook) ================= */
+function wbPunchRows(){ // per column No.: {d, factor, ded, case, fcu, gc, cap} from the selected floor's punching sheet
+  if(!W.files||$("wFloor").disabled)return null;
+  const fl=W.floors[+$("wFloor").value]; if(!fl||!fl.punch)return null;
+  const g=readGrid(fl.punch,1,Infinity), rg=readGrid(W.reac,6,Infinity), noOfRow=new Map();
+  for(const [rn,o] of Object.entries(rg)){const a=o.A&&o.A.v;if(typeof a==="number")noOfRow.set(+rn,a);}
+  const top=g[2]||{},top3=g[3]||{}; const fcu=typeof (top.D&&top.D.v)==="number"?top.D.v:null, gc=typeof (top3.D&&top3.D.v)==="number"?top3.D.v:null;
+  const out=new Map();
+  for(const [rn,o] of Object.entries(g)){
+    const m=o.A&&o.A.f&&/Reaction!\$?A\$?(\d+)/i.exec(o.A.f); if(!m)continue; const no=noOfRow.get(+m[1]); if(no==null)continue;
+    let factor=null,ded=0; const cf=o.C&&o.C.f;
+    if(cf){const k=/^\s*=?\s*([\d.]+)\s*\*\s*\$?B\$?\d+\s*(?:-\s*\(?\s*([\d.]+)\s*\*\s*([\d.]+)\s*\)?)?\s*$/.exec(cf);
+      if(k){factor=+k[1];ded=k[2]?(+k[2])*(+k[3])/factor:0;}}
+    const pf=o.P&&o.P.f, cap=pf&&/MIN\([^)]*,\s*([\d.]+)\s*\)/i.exec(pf);
+    const pOv=o.J&&!o.J.f&&typeof o.J.v==="number"?o.J.v:null;
+    out.set(no,{row:+rn,pOv,d:typeof (o.G&&o.G.v)==="number"?o.G.v:null,factor,ded,cfText:cf||"",case:o.F&&typeof o.F.v==="string"?o.F.v.trim():null,fcu,gc,cap:cap?+cap[1]:null,note:o.T&&o.T.v||""});
+  }
+  return{sheet:fl.punch.trim(),rows:out};
+}
+function computePunch(){
+  const wbp=wbPunchRows(); S.punchSrc=wbp?wbp.sheet:null;
+  for(const r of S.results){
+    r.punch=null; if(r.type!=="Column"||r.c.kind==="circle")continue;
+    const w=wbp&&/^\d+$/.test(String(r.name).trim())?wbp.rows.get(+r.name):null;
+    const cs=(w&&w.case)||r.pcode; if(!/^(int|cor|edge b|edge h)$/.test(cs||""))continue;
+    const dcm=w&&w.d!=null?w.d:(+$("dEff").value||0)/10; if(!dcm||r.R==null)continue;
+    const fcu=w&&w.fcu||+$("pFcu").value, gc=w&&w.gc||+$("pGc").value, cap=w&&w.cap||+$("pCap").value;
+    const factor=w&&w.factor!=null?w.factor:+$("pFac").value, ded=w&&w.factor!=null?w.ded:+$("pDed").value;
+    const B=Math.round(r.B*1000)/10, H=Math.round(r.L*1000)/10; // cm: B short, H long
+    const Qu=factor*(r.R-ded);
+    const L=cs==="int"||cs==="edge b"?B+dcm:B+dcm/2, T=cs==="int"||cs==="edge h"?H+dcm:H+dcm/2;
+    const pForm=cs==="int"?2*(L+T):cs==="edge b"?2*T+L:cs==="edge h"?2*L+T:L+T;
+    const p=w&&w.pOv!=null?w.pOv:pForm;
+    const Ap=dcm*p, a=cs==="int"?4:cs==="cor"?2:3, root=Math.sqrt(fcu/gc);
+    const q1=0.316*root, q2=0.8*root*(0.2+a*dcm/p), q3=0.316*root*(0.5+B/H), qall=Math.min(q1,q2,q3,cap);
+    const beta=cs==="int"?1.15:cs==="cor"?1.5:1.3, qp=Qu*1e4*beta/(Ap*100);
+    r.punch={cs,src:w?"workbook":"tool",row:w&&w.row,cfText:w&&w.cfText,dcm,fcu,gc,cap,factor,ded,B,H,Qu,L,T,p,Ap,a,root,q1,q2,q3,qall,beta,qp,ok:qp<qall,pForm,pOv:w&&w.pOv!=null?w.pOv:null,changed:w&&w.case&&w.case!==r.pcode};
+  }
+}
+const f2=v=>Number(v).toFixed(2), f3=v=>Number(v).toFixed(3);
+function punchHtml(r){
+  const P=r.punch; if(!P)return `<div class="ph">Punching</div><div class="hint" style="padding:0 10px 10px">${r.type!=="Column"?"Not checked for walls.":r.c.kind==="circle"?"Circular column — not covered by the sheet's formulas.":r.R==null?"No reaction.":!(+$("dEff").value)?"Enter d.":"Case not decided (review)."}</div>`;
+  const Lf=P.cs==="int"||P.cs==="edge b"?`B + d = ${f2(P.B)} + ${f2(P.dcm)}`:`B + d/2 = ${f2(P.B)} + ${f2(P.dcm/2)}`;
+  const Tf=P.cs==="int"||P.cs==="edge h"?`H + d = ${f2(P.H)} + ${f2(P.dcm)}`:`H + d/2 = ${f2(P.H)} + ${f2(P.dcm/2)}`;
+  const pf=P.cs==="int"?"2(L + T)":P.cs==="edge b"?"2T + L":P.cs==="edge h"?"2L + T":"L + T";
+  const u=S.extra.fzU?esc(S.extra.fzU):"t";
+  const line=(a,b,c)=>`<tr><td>${a}</td><td>${b}</td><td class="n">${c}</td></tr>`;
+  return `<div class="ph">Punching — case <b>${esc(P.cs)}</b>${P.src==="workbook"?` <span class="srcw">from ${esc(S.punchSrc)} row ${P.row}</span>`:""}</div>
+  <table class="eq">
+    ${line("Qu",P.ded?`${f2(P.factor)} × (${f2(r.R)} − ${f2(P.ded)})`:`${f2(P.factor)} × ${f2(r.R)}`,`${f2(P.Qu)} ${u}`)}
+    ${line("d","",`${f2(P.dcm)} cm`)}
+    ${line("L",Lf,`${f2(P.L)} cm`)}
+    ${line("T",Tf,`${f2(P.T)} cm`)}
+    ${P.pOv!=null?line("p",`typed in workbook (formula ${pf} = ${f2(P.pForm)})`,`<b>${f2(P.p)}</b> cm`):line("p",pf,`${f2(P.p)} cm`)}
+    ${line("Ap","d × p",`${f2(P.Ap)} cm²`)}
+    ${line("α",P.cs==="int"?"interior":P.cs==="cor"?"corner":"edge",P.a)}
+    ${line("q<sub>cu1</sub>",`0.316 √(${P.fcu}/${P.gc})`,f3(P.q1))}
+    ${line("q<sub>cu2</sub>",`0.8 √(fcu/γc) (0.2 + α d / p)`,f3(P.q2))}
+    ${line("q<sub>cu3</sub>",`0.316 √(fcu/γc) (0.5 + B / H)`,f3(P.q3))}
+    ${line("q<sub>all</sub>",`min(q<sub>cu1..3</sub>, ${P.cap})`,`<b>${f3(P.qall)}</b>`)}
+    ${line("β",P.cs==="int"?"interior":P.cs==="cor"?"corner":"edge",P.beta)}
+    ${line("q<sub>p</sub>",`Qu × 10⁴ × β / (Ap × 100)`,`<b>${f3(P.qp)}</b>`)}
+  </table>
+  <div class="verdict ${P.ok?"ok":"bad"}">${P.ok?"OK":"NOT OK"} — q<sub>p</sub> ${f3(P.qp)} ${P.ok?"&lt;":"≥"} q<sub>all</sub> ${f3(P.qall)} N/mm² (${Math.round(P.qp/P.qall*100)}%)</div>
+  ${P.changed?`<div class="hint" style="padding:0 10px 8px">Case taken from the workbook; the tool's own reading is <b>${esc(r.pcode)}</b>.</div>`:""}`;
+}
+// geometry of the punching perimeter in plan: rectangle around the column, offset d/2 except on free sides
+function punchRect(r){
+  const P=r.punch; if(!P||!r.box)return null;
+  const b=r.box, off=P.dcm/200; // m
+  // box: u along the long side (H), v along the short side (B). sides: 0=v0,1=u1,2=v1,3=u0; faces 1,3 have length B ("b" faces), 0,2 length H ("h" faces)
+  const cut=new Set((r.sides||[]).map((sd,i)=>sd.cause?i:-1).filter(i=>i>=0));
+  const dirs=(r.diagHits||[]).map(h=>h.split(" ")[0]).join("");
+  const pick=(cands)=>{const c=cands.find(i=>cut.has(i)); if(c!=null)return c; const d=cands.find(i=>r.sides&&r.sides[i]&&r.sides[i].dir.split("").some(ch=>dirs.includes(ch))); return d!=null?d:cands[0];};
+  let free=[];
+  if(P.cs==="edge b")free=[pick([1,3])]; else if(P.cs==="edge h")free=[pick([0,2])];
+  else if(P.cs==="cor")free=[pick([1,3]),pick([0,2])];
+  const square=Math.abs((b.u1-b.u0)-(b.v1-b.v0))<1e-4;
+  if(square&&P.cs!=="int"&&P.cs!=="cor"&&cut.size===1)free=[[...cut][0]];
+  const o=i=>free.includes(i)?0:off;
+  const u0=b.u0-o(3),u1=b.u1+o(1),v0=b.v0-o(0),v1=b.v1+o(2);
+  const C=[[u0,v0],[u1,v0],[u1,v1],[u0,v1]].map(([u,v])=>boxToWorld(b.ang,u,v));
+  // side k runs from C[k] to C[k+1]: 0=v0 (bottom),1=u1,2=v1,3=u0
+  return{corners:C,free:new Set(free),Lm:P.L/100,Tm:P.T/100};
+}
+
+// desktop app: install button in Claude's desktop app; own icon when running as the installed app
+function drawAppIcon(){const c=document.createElement("canvas");c.width=c.height=256;const g=c.getContext("2d");
+  g.fillStyle="#1f2933";g.beginPath();g.roundRect(8,8,240,240,44);g.fill();
+  g.fillStyle="#dbe3ec";g.fillRect(40,70,176,26);           // slab
+  g.fillStyle="#6b7c93";for(const x of [56,116,176])g.fillRect(x,96,24,100); // columns
+  g.strokeStyle="#4ea1ff";g.lineWidth=7;g.setLineDash([14,9]);g.strokeRect(100,58,56,52); // critical perimeter
+  g.setLineDash([]);g.fillStyle="#fff";g.font="700 34px Segoe UI,Arial";g.textAlign="center";g.fillText("CR",128,232);
+  return c.toDataURL("image/png");}
+if(window.claude&&typeof window.claude.use==="function"){
+  window.claude.use("desktop").then(async desk=>{
+    if(!desk)return;
+    if(desk.app&&desk.app.dock){ // running as the installed app
+      desk.app.dock.setIcon(drawAppIcon()).catch(()=>{});
+      return;
+    }
+    const b=$("btnInstall"), offer=(st)=>{
+      if(st==="opened"||st==="cancelled")return;
+      const canOpen=st==="installed"&&desk.install.open;
+      if(canOpen||st==="available"){b.hidden=false;b.textContent=canOpen?"Open app":"Install as app";
+        b.onclick=()=>desk.install[canOpen?"open":"request"]().then(offer).catch(()=>{});}
+      else b.hidden=true;};
+    try{offer(await desk.install.state());}catch(e){}
+  }).catch(()=>{});
+}
+// an offline copy (opened from disk) offers a link to the always-current online version
+if(location.protocol==="file:"){$("btnUpd").hidden=false;$("btnUpd").title="Open the latest version online";}
+// running inside the Windows program: keep it alive, and update from the published copy
+if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname)){
+  fetch("/api/info").then(r=>r.ok?r.json():null).then(info=>{
+    if(!info||!info.app)return;
+    const ping=()=>fetch("/api/ping").catch(()=>{}); ping(); setInterval(ping,5000);
+    const b=$("btnUpd"); b.hidden=false; b.removeAttribute("href"); b.removeAttribute("target"); b.textContent="Update"; b.style.cursor="pointer";
+    const say=t=>{$("runStatus").textContent=t;};
+    const check=async(quiet)=>{
+      try{const j=await (await fetch("/api/check")).json();
+        if(!j.ok){if(!quiet)say("Update: "+j.error);return;}
+        if(j.newer){b.textContent=`Update to v${j.latest}`;b.style.background="#2f7d32";if(quiet)say(`Version ${j.latest} is available — press Update.`);}
+        else{b.textContent="Update";b.style.background="";if(!quiet)say(`You have the latest version (v${j.current}).`);}
+        return j;}catch(e){if(!quiet)say("Update: could not reach the update link ("+e.message+").");}
+    };
+    b.onclick=async(ev)=>{ev.preventDefault();
+      if(ev.shiftKey){const u=prompt("Update link (https://…). Leave empty for the default:",info.updateUrl||"");if(u!==null){await fetch("/api/set-update-url",{method:"POST",body:u});say("Update link saved.");}return;}
+      b.textContent="Checking…";const j=await check(false);if(!j||!j.newer)return;
+      b.textContent="Updating…";
+      try{const k=await (await fetch("/api/update",{method:"POST"})).json();
+        if(k.ok&&k.updated){say(`Updated to v${k.version} — reloading…`);setTimeout(()=>location.reload(),700);}
+        else say(k.error?"Update failed: "+k.error:"Already up to date.");}catch(e){say("Update failed: "+e.message);}
+    };
+    b.title="Check for a new version (Shift-click to change the update link)";
+    check(true);
+  }).catch(()=>{});
+}
+/* ================= export ================= */
+$("btnExport").addEventListener("click",()=>{
+  const X=S.extra, U=X.fzU?` (${X.fzU})`:"";
+  const d=$("dEff").value, hF=$("hFloor").value, tol=$("tol").value;
+  const proj=(S.fileNames.dxf||"").replace(/\.dxf$/i,"");
+  const today=new Date().toISOString().slice(0,10);
+  const st=r=>r.status==="ok"?"OK":r.status==="rev"?"Review":"Unmatched";
+  const stS=r=>r.status==="ok"?"ok":r.status==="rev"?"rev":"bad";
+  // ---------- SAFE raw data (drives all reaction formulas) ----------
+  const RAW=X.raw, NR=RAW.length+1, CASES=X.cases;
+  const rawSheet={name:"SAFE Reactions",
+    rows:[[{v:"Point",s:"h"},{v:"Load case",s:"h"},{v:"Fz"+U,s:"h"},null,{v:"Load cases",s:"h"}],
+      ...RAW.map((r,i)=>{const row=[{v:r[0],s:i%2?"cA":"c"},{v:r[1],s:i%2?"tA":"t"},{v:r[2],s:i%2?"n3A":"n3"}];if(i<CASES.length){row[3]=null;row[4]={v:CASES[i],s:i%2?"tA":"t"};}return row;}),
+      ...CASES.slice(RAW.length).map((c,i)=>[null,null,null,null,{v:c,s:"t"}])],
+    widths:[12,22,14,4,24], freeze:"A2", filter:`A1:C${NR}`};
+  const SR=`'SAFE Reactions'!`, LC="Summary!$B$7", HF="Summary!$B$9";
+  const avg=p=>`AVERAGEIFS(${SR}$C$2:$C$${NR},${SR}$A$2:$A$${NR},"${String(p).replace(/"/g,'""')}",${SR}$B$2:$B$${NR},${LC})`;
+  // ---------- Columns sheet ----------
+  const head=["#","Status","Name","Type","Type Mark","L (mm)","B (mm)","Location","Reaction"+U,"Int / Edge / Corner","Area (m²)","Volume (m³)","SAFE Point","Δ (mm)","X (m)","Y (m)","Notes"];
+  const rowsSorted=S.results.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),undefined,{numeric:true}));
+  const R0=5; // first data row (1-based)
+  const data=rowsSorted.map((r,i)=>{const alt=i%2===1;const T=alt?"tA":"t",N2=alt?"n2A":"n2",N3=alt?"n3A":"n3",N4=alt?"n4A":"n4",I=alt?"iA":"i",N1=alt?"n1A":"n1",NT=alt?"noteA":"note";
+    const n=R0+i, P=r.usedNames||[];
+    const reacCell=P.length?{f:`IFERROR(${P.map(avg).join("+")},"")`,v:r.R??"",s:N2}:{v:"",s:N2};
+    return [{v:i+1,s:I},{v:st(r),s:stS(r)},{v:r.name||"—",s:alt?"bA":"b"},{v:r.type,s:T},{v:r.mark,s:alt?"cA":"c"},{v:Math.round(r.L*1000),s:I},{v:Math.round(r.B*1000),s:I},{v:r.loc,s:T},
+      reacCell,{v:r.pos+(posDetail(r)?" — "+posDetail(r):""),s:r.pos==="Interior"?"pI":r.pos==="Edge"?"pE":r.pos==="Corner"?"pC":T},
+      {v:+r.area.toFixed(4),s:N4},{f:`IF(ISNUMBER(${HF}),K${n}*${HF},"")`,v:r.vol==null?"":+r.vol.toFixed(3),s:N3},{v:r.pt||"—",s:alt?"cA":"c"},{v:r.dist==null?"":+(r.dist*1000).toFixed(1),s:N1},
+      {v:+r.cx.toFixed(4),s:N3},{v:+r.cy.toFixed(4),s:N3},{v:[...r.issues,...r.info].join(" • "),s:r.issues.length?"warn":NT}];});
+  const last=R0+data.length-1;
+  const sumR=S.results.reduce((s,r)=>s+(r.R||0),0), sumV=S.results.reduce((s,r)=>s+(r.vol||0),0);
+  const totals=[{v:"",s:"tot"},{v:"TOTAL",s:"totL"},{v:`${data.length} elements`,s:"tot"},{v:"",s:"tot"},{v:"",s:"tot"},{v:"",s:"tot"},{v:"",s:"tot"},{v:"",s:"tot"},
+    {f:`SUM(I${R0}:I${last})`,v:+sumR.toFixed(4),s:"totN2"},{v:"",s:"tot"},{f:`SUM(K${R0}:K${last})`,v:+S.results.reduce((a,r)=>a+r.area,0).toFixed(4),s:"totN4"},{f:`SUM(L${R0}:L${last})`,v:+sumV.toFixed(3),s:"totN3"},{v:"",s:"tot"},{v:"",s:"tot"},{v:"",s:"tot"},{v:"",s:"tot"},{v:"",s:"tot"}];
+  const colsSheet={name:"Columns",
+    rows:[[{v:"COLUMN REACTIONS SCHEDULE",s:"title"}],
+          [{f:`"Project: ${proj.replace(/"/g,'""')}   |   Load case: "&${LC}&"${U}   |   d = ${d||"—"} mm   |   Floor height = "&IF(ISNUMBER(${HF}),${HF}&" m","—")&"   |   ${today}"`,v:`Project: ${proj}   |   Load case: ${X.combo}${U}   |   d = ${d||"—"} mm   |   Floor height = ${hF?hF+" m":"—"}   |   ${today}`,s:"sub"}],
+          [],
+          head.map(h=>({v:h,s:"h"})),...data,totals,[],
+          [{v:"Created by Ahmed Elsayed",s:"credit"}]],
+    widths:[5,11,9,10,10,8,8,22,14,30,10,11,10,8,10,10,60],
+    merges:[`A1:Q1`,`A2:Q2`,`A${last+3}:Q${last+3}`], freeze:"A5", filter:`A4:Q${last}`, heights:{1:30,2:18,4:32}};
+  // ---------- Summary sheet ----------
+  const C=(col)=>`Columns!$${col}$${R0}:$${col}$${last}`;
+  const g={};for(const r of S.results){(g[r.mark]??=[]).push(r);}
+  const marks=Object.keys(g).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+  const cnt=k=>S.results.filter(r=>r.status===k).length;
+  const pc=k=>S.results.filter(r=>r.pos===k).length;
+  const kv=(k,v,s="kv")=>[{v:k,s:"k"},{v,s}];
+  const kf=(k,f,v,s)=>[{v:k,s:"k"},{f,v,s}];
+  const T0=24; // first type-mark data row
+  const typeHead=["Type Mark","Type","Size (mm)","Count","Area each (m²)","Total Volume (m³)","Σ Reaction"+U,"Max Reaction"+U,"Names"];
+  const typeRows=marks.map((m,i)=>{const L=g[m],r=L[0],alt=i%2===1,n=T0+i;const Rs=L.map(x=>x.R).filter(x=>x!=null);
+    return [{v:m,s:alt?"cA":"c"},{v:r.type,s:alt?"tA":"t"},{v:`${Math.round(r.L*1000)} × ${Math.round(r.B*1000)}`,s:alt?"cA":"c"},
+      {f:`COUNTIF(${C("E")},A${n})`,v:L.length,s:alt?"iA":"i"},
+      {v:+r.area.toFixed(4),s:alt?"n4A":"n4"},
+      {f:`IF(ISNUMBER(${HF}),SUMIF(${C("E")},A${n},${C("L")}),"")`,v:hF?+L.reduce((s,x)=>s+(x.vol||0),0).toFixed(3):"",s:alt?"n3A":"n3"},
+      {f:`SUMIF(${C("E")},A${n},${C("I")})`,v:Rs.length?+Rs.reduce((a,b)=>a+b,0).toFixed(3):0,s:alt?"n2A":"n2"},
+      {f:`IFERROR(1/(1/MAX(IF(${C("E")}=A${n},IF(ISNUMBER(${C("I")}),${C("I")})))),"")`,arr:true,v:Rs.length?+Math.max(...Rs).toFixed(3):"",s:alt?"n2A":"n2"},
+      {v:L.map(x=>x.name||"?").sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).join(", "),s:alt?"tA":"t"}];});
+  const sumSheet={name:"Summary",
+    rows:[[{v:"COLUMN REACTIONS — SUMMARY",s:"title"}],
+          [{v:`Project: ${proj}   |   ${today}`,s:"sub"}],[],
+          [{v:"INPUTS",s:"sec"}],
+          kv("SAFE export",S.fileNames.xlsx||""),kv("Plan (DXF)",S.fileNames.dxf||""),
+          [{v:"Load case",s:"k"},{v:X.combo,s:"inp"},{v:"← pick from the list; all reactions update",s:"hintC"}],
+          kv("Slab effective depth d (mm)",d?+d:"—",d?"kvN":"kv"),
+          [{v:"Floor height (m)",s:"k"},{v:hF?+hF:"",s:"inpN"},{v:"← edit; all volumes update",s:"hintC"}],
+          kv("Matching tolerance (mm)",+tol,"kvN"),
+          kv("Grid names",X.gridSrc==="drawing"?"From drawing":X.gridSrc==="mixed"?"Partly from drawing — check":X.gridSrc?"Automatic":"No grid"),[],
+          [{v:"RESULTS",s:"sec"}],
+          kf("Columns / walls",`COUNTA(${C("C")})`,S.results.length,"kvN"),
+          kf("Matched (OK)",`COUNTIF(${C("B")},"OK")`,cnt("ok"),"okN"),kf("Needs review",`COUNTIF(${C("B")},"Review")`,cnt("rev"),"revN"),kf("Unmatched",`COUNTIF(${C("B")},"Unmatched")`,cnt("bad"),"badN"),
+          kf("Interior / Edge / Corner",`COUNTIF(${C("J")},"Interior*")&" / "&COUNTIF(${C("J")},"Edge*")&" / "&COUNTIF(${C("J")},"Corner*")`,`${pc("Interior")} / ${pc("Edge")} / ${pc("Corner")}`,"kv"),
+          kf("Σ Reaction"+U,`Columns!I${last+1}`,+sumR.toFixed(3),"kvN2"),kf("Σ Concrete volume (m³)",`Columns!L${last+1}`,+sumV.toFixed(3),"kvN3"),[],
+          [{v:"BY TYPE MARK",s:"sec"}],
+          typeHead.map(h=>({v:h,s:"h"})),...typeRows,[],
+          [{v:"Created by Ahmed Elsayed",s:"credit"}]],
+    widths:[26,30,14,9,15,17,18,18,40], merges:["A1:I1","A2:I2","C7:F7","C9:F9",`A${T0+typeRows.length+1}:I${T0+typeRows.length+1}`], heights:{1:30,2:18,23:32},
+    validations:[{sqref:"B7",list:`'SAFE Reactions'!$E$2:$E$${1+CASES.length}`},{sqref:"B9",decimal:true}]};
+  // ---------- For Design sheet: same order as the design workbook's Reaction / Punching sheets ----------
+  const numeric=rowsSorted.filter(r=>/^\d+$/.test(String(r.name).trim()));
+  const byNo=new Map(numeric.map(r=>[+r.name,r]));
+  const maxNo=numeric.length?Math.max(...numeric.map(r=>+r.name)):0;
+  const others=rowsSorted.filter(r=>!/^\d+$/.test(String(r.name).trim()));
+  const dRows=[]; for(let k=1;k<=maxNo;k++)dRows.push({no:k,r:byNo.get(k)||null}); for(const r of others)dRows.push({no:r.name||"?",r});
+  const D0=5;
+  const fd=dRows.map((o,i)=>{const r=o.r,alt=i%2===1,n=D0+i;
+    if(!r)return [{v:o.no,s:alt?"iA":"i"},{v:"",s:alt?"cA":"c"},{v:"",s:alt?"n2A":"n2"},{v:"",s:alt?"iA":"i"},{v:"",s:alt?"iA":"i"},{v:"",s:alt?"cA":"c"},{v:"No column with this number in the plan",s:alt?"noteA":"note"}];
+    return [{v:o.no,s:alt?"iA":"i"},{v:r.mark,s:alt?"cA":"c"},
+      {f:`IFERROR(IF(INDEX(Columns!$I$${R0}:$I$${last},MATCH(A${n}&"",Columns!$C$${R0}:$C$${last},0))="","",INDEX(Columns!$I$${R0}:$I$${last},MATCH(A${n}&"",Columns!$C$${R0}:$C$${last},0))),"")`,v:r.R??"",s:alt?"n2A":"n2"},
+      {v:Math.round(r.B*100),s:alt?"iA":"i"},{v:Math.round(r.L*100),s:alt?"iA":"i"},
+      {v:r.pcode||"",s:r.pcode==="int"?"pI":r.pcode==="cor"?"pC":/^edge/.test(r.pcode)?"pE":(alt?"cA":"c")},
+      {v:[st(r)!=="OK"?st(r)+": "+r.issues.join(" • "):"",posDetail(r)].filter(Boolean).join(" | "),s:r.issues.length?"warn":(alt?"noteA":"note")}];});
+  const fdSheet={name:"For Design",
+    rows:[[{v:"FOR DESIGN — paste into Reaction / Punching sheets",s:"title"}],
+      [{f:`"Load case: "&${LC}&"${U}   |   B = short side, H = long side (cm)   |   Case: int / cor / edge b (cut face = B side) / edge h (cut face = H side)"`,v:`Load case: ${X.combo}${U}   |   B = short side, H = long side (cm)   |   Case: int / cor / edge b (cut face = B side) / edge h (cut face = H side)`,s:"sub"}],[],
+      ["No.","Col Model","Reaction"+U,"B (cm)","H (cm)","Case","Check"].map(h=>({v:h,s:"h"})),...fd,[],[{v:"Created by Ahmed Elsayed",s:"credit"}]],
+    widths:[7,11,16,9,9,10,90],merges:["A1:G1","A2:G2",`A${D0+dRows.length+1}:G${D0+dRows.length+1}`],freeze:"A5",heights:{1:30,4:28}};
+  // ---------- Issues sheet ----------
+  const iss=[];
+  for(const r of rowsSorted) for(const t of r.issues) iss.push(["Column "+(r.name||"(no name)"),t]);
+  for(const n of X.orphanNames) iss.push(["Name without column",`Name "${n}" is not inside or near any column outline.`]);
+  for(const p of X.orphanPts) iss.push(["SAFE point without column",`Point ${p} has reactions but no column outline was matched to it.`]);
+  for(const o of X.notOpen||[]){const inside=S.results.filter(r=>pip({x:r.cx,y:r.cy},o)).map(r=>r.name||"?");
+    iss.push(["Inner shape not treated as opening",`Closed shape on the slab layer around column ${inside.join(", ")} — a column sits inside it, so it is not an opening. Info only.`]);}
+  const issSheet={name:"Issues",rows:[[{v:"ISSUES TO REVIEW",s:"title"}],[{v:iss.length?`${iss.length} item(s)`:"No issues",s:"sub"}],[],
+      [{v:"Item",s:"h"},{v:"Details",s:"h"}],...iss.map((r,i)=>[{v:r[0],s:i%2?"wA":"w"},{v:r[1],s:i%2?"wtA":"wt"}])],
+    widths:[34,110],merges:["A1:B1","A2:B2"],freeze:"A5",heights:{1:30}};
+  const blob=zipStore(xlsxParts([sumSheet,fdSheet,colsSheet,issSheet,rawSheet]));
+  saveFile((proj?proj+" - ":"")+"Column Reactions.xlsx",blob);
+});
+// hosted page: platform download capability; offline file: plain browser download
+let DL=null;
+if(window.claude&&typeof window.claude.use==="function"){window.claude.use("downloads").then(d=>{DL=d;}).catch(()=>{});}
+async function saveFile(name,blob){
+  if(DL){
+    try{await DL.save({filename:name,data:blob});$("runStatus").textContent="Excel saved.";}
+    catch(e){$("runStatus").textContent=e&&e.code==="declined"?"Download cancelled.":"Download not available here"+(e&&e.message?": "+e.message:"")+".";}
+    return;
+  }
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+}
+const XS=(()=>{ // style registry
+  const fonts=['<font><sz val="10"/><color rgb="FF1D2330"/><name val="Calibri"/></font>',
+    '<font><b/><sz val="16"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>',
+    '<font><i/><sz val="10"/><color rgb="FF5A6478"/><name val="Calibri"/></font>',
+    '<font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>',
+    '<font><b/><sz val="10"/><color rgb="FF0B6B2E"/><name val="Calibri"/></font>',
+    '<font><b/><sz val="10"/><color rgb="FF8A5A00"/><name val="Calibri"/></font>',
+    '<font><b/><sz val="10"/><color rgb="FFA4161A"/><name val="Calibri"/></font>',
+    '<font><b/><sz val="10"/><color rgb="FF1D2330"/><name val="Calibri"/></font>',
+    '<font><sz val="9"/><color rgb="FFB42318"/><name val="Calibri"/></font>',
+    '<font><b/><sz val="12"/><color rgb="FF1F3864"/><name val="Calibri"/></font>',
+    '<font><i/><sz val="9"/><color rgb="FF8A94A6"/><name val="Calibri"/></font>',
+    '<font><sz val="9"/><color rgb="FF5A6478"/><name val="Calibri"/></font>'];
+  const fill=c=>`<fill><patternFill patternType="solid"><fgColor rgb="FF${c}"/><bgColor indexed="64"/></patternFill></fill>`;
+  const fills=['<fill><patternFill patternType="none"/></fill>','<fill><patternFill patternType="gray125"/></fill>',
+    fill("1F3864"),fill("2F5597"),fill("F3F6FB"),fill("D8F3DC"),fill("FFF1C2"),fill("FFD9D9"),fill("DCE3F0"),fill("E3F2FD"),fill("FFF4E5"),fill("FCE4EC"),fill("FFF9DB")];
+  const borders=['<border><left/><right/><top/><bottom/><diagonal/></border>',
+    '<border><left style="thin"><color rgb="FFD0D7E2"/></left><right style="thin"><color rgb="FFD0D7E2"/></right><top style="thin"><color rgb="FFD0D7E2"/></top><bottom style="thin"><color rgb="FFD0D7E2"/></bottom><diagonal/></border>',
+    '<border><left/><right/><top style="medium"><color rgb="FF1F3864"/></top><bottom style="medium"><color rgb="FF1F3864"/></bottom><diagonal/></border>',
+    '<border><left/><right/><top/><bottom style="medium"><color rgb="FF2F5597"/></bottom><diagonal/></border>',
+    '<border><left style="medium"><color rgb="FFC9A227"/></left><right style="medium"><color rgb="FFC9A227"/></right><top style="medium"><color rgb="FFC9A227"/></top><bottom style="medium"><color rgb="FFC9A227"/></bottom><diagonal/></border>'];
+  const fmts={n1:165,n2:166,n3:167,n4:168,i:1};
+  const numFmts='<numFmts count="4"><numFmt numFmtId="165" formatCode="0.0"/><numFmt numFmtId="166" formatCode="#,##0.00"/><numFmt numFmtId="167" formatCode="#,##0.000"/><numFmt numFmtId="168" formatCode="0.0000"/></numFmts>';
+  // name: [font, fill, border, numFmt, hAlign, vAlign, wrap]
+  const def={
+    title:[1,2,0,0,"left","center"], sub:[2,0,0,0,"left","center"], sec:[9,0,3,0,"left","center"],
+    h:[3,3,1,0,"center","center",1], credit:[10,0,0,0,"right","center"], small:[11,0,0,0,"left","top",1],
+    k:[7,0,1,0,"left","center"], kv:[0,0,1,0,"left","center"], kvN:[0,0,1,0,"left","center"], kvN2:[7,0,1,166,"left","center"], kvN3:[7,0,1,167,"left","center"],
+    okN:[4,5,1,0,"left","center"], revN:[5,6,1,0,"left","center"], badN:[6,7,1,0,"left","center"],
+    ok:[4,5,1,0,"center","center"], rev:[5,6,1,0,"center","center"], bad:[6,7,1,0,"center","center"],
+    pI:[0,9,1,0,"center","center"], pE:[0,10,1,0,"center","center"], pC:[0,11,1,0,"center","center"],
+    tot:[7,8,2,0,"left","center"], totL:[7,8,2,0,"center","center"], totN2:[7,8,2,166,"right","center"], totN3:[7,8,2,167,"right","center"], totN4:[7,8,2,168,"right","center"],
+    warn:[8,0,1,0,"left","center",1], inp:[7,12,4,0,"left","center",0,1], inpN:[7,12,4,0,"left","center",0,1], hintC:[10,0,0,0,"left","center"]};
+  for(const [base,alt] of [["",0],["A",4]]){
+    def["t"+base]=[0,alt,1,0,"left","center"]; def["c"+base]=[0,alt,1,0,"center","center"]; def["b"+base]=[7,alt,1,0,"center","center"];
+    def["i"+base]=[0,alt,1,1,"center","center"]; def["n1"+base]=[0,alt,1,165,"right","center"]; def["n2"+base]=[0,alt,1,166,"right","center"];
+    def["n3"+base]=[0,alt,1,167,"right","center"]; def["n4"+base]=[0,alt,1,168,"right","center"]; def["note"+base]=[11,alt,1,0,"left","center",1]; def["w"+base]=[7,alt,1,0,"left","center",1]; def["wt"+base]=[0,alt,1,0,"left","center",1];
+  }
+  const names=Object.keys(def), idx={};
+  const xfs=['<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'];
+  names.forEach((n,i)=>{const [fo,fi,bo,nf,h,v,w,unlocked]=def[n];idx[n]=i+1;
+    xfs.push(`<xf numFmtId="${nf}" fontId="${fo}" fillId="${fi}" borderId="${bo}" xfId="0" applyFont="1" applyFill="1" applyBorder="1"${nf?' applyNumberFormat="1"':""} applyAlignment="1"${unlocked?' applyProtection="1"':""}><alignment horizontal="${h}" vertical="${v}"${w?' wrapText="1"':""}/>${unlocked?'<protection locked="0"/>':""}</xf>`);});
+  const xml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${numFmts}<fonts count="${fonts.length}">${fonts.join("")}</fonts><fills count="${fills.length}">${fills.join("")}</fills><borders count="${borders.length}">${borders.join("")}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${xfs.length}">${xfs.join("")}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  return {xml,idx};
+})();
+function xlsxParts(sheets){
+  const enc=new TextEncoder(), x=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const col=i=>{let s="";i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26);}return s;};
+  const files=[]; const T='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  files.push({name:"[Content_Types].xml",data:enc.encode(`${T}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>`)});
+  files.push({name:"_rels/.rels",data:enc.encode(`${T}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`)});
+  const dn=sheets.map((s,i)=>s.filter?`<definedName name="_xlnm._FilterDatabase" localSheetId="${i}" hidden="1">'${x(s.name)}'!$${s.filter.split(":")[0].replace(/(\d+)/,"$$$1")}:$${s.filter.split(":")[1].replace(/(\d+)/,"$$$1")}</definedName>`:"").join("");
+  files.push({name:"xl/workbook.xml",data:enc.encode(`${T}<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((s,i)=>`<sheet name="${x(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join("")}</sheets>${dn?`<definedNames>${dn}</definedNames>`:""}<calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`)});
+  files.push({name:"xl/_rels/workbook.xml.rels",data:enc.encode(`${T}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`)});
+  files.push({name:"xl/styles.xml",data:enc.encode(XS.xml)});
+  sheets.forEach((s,i)=>{
+    const body=s.rows.map((r,ri)=>{const ht=s.heights&&s.heights[ri+1];
+      return `<row r="${ri+1}"${ht?` ht="${ht}" customHeight="1"`:""}>`+(r||[]).map((c,ci)=>{
+        if(c==null)return""; if(typeof c!=="object")c={v:c};
+        const ref=col(ci)+(ri+1), sid=c.s?XS.idx[c.s]:0, sa=sid?` s="${sid}"`:"";
+        if(c.f){const cv=c.v; const fx=c.arr?`<f t="array" ref="${ref}">${x(c.f)}</f>`:`<f>${x(c.f)}</f>`; if(typeof cv==="number"&&isFinite(cv))return `<c r="${ref}"${sa}>${fx}<v>${cv}</v></c>`;
+          if(cv!=null)return `<c r="${ref}"${sa} t="str">${fx}<v>${x(cv)}</v></c>`; return `<c r="${ref}"${sa}>${fx}</c>`;}
+        const v=c.v; if(v===""||v==null)return sid?`<c r="${ref}"${sa}/>`:"";
+        return typeof v==="number"&&isFinite(v)?`<c r="${ref}"${sa}><v>${v}</v></c>`:`<c r="${ref}"${sa} t="inlineStr"><is><t xml:space="preserve">${x(v)}</t></is></c>`;}).join("")+"</row>";}).join("");
+    const fr=s.freeze?(()=>{const m=/([A-Z]+)(\d+)/.exec(s.freeze);const ys=+m[2]-1;return `<pane ySplit="${ys}" topLeftCell="${s.freeze}" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="${s.freeze}" sqref="${s.freeze}"/>`;})():"";
+    const cols=s.widths?`<cols>${s.widths.map((w,j)=>`<col min="${j+1}" max="${j+1}" width="${w}" customWidth="1"/>`).join("")}</cols>`:"";
+    const af=`<sheetProtection sheet="1" objects="1" scenarios="1" formatColumns="0" formatRows="0" sort="0" autoFilter="0"/>`+(s.filter?`<autoFilter ref="${s.filter}"/>`:"");
+    const mg=(s.merges&&s.merges.length?`<mergeCells count="${s.merges.length}">${s.merges.map(m=>`<mergeCell ref="${m}"/>`).join("")}</mergeCells>`:"")+
+      (s.validations&&s.validations.length?`<dataValidations count="${s.validations.length}">${s.validations.map(v=>v.list?`<dataValidation type="list" allowBlank="1" showInputMessage="1" showErrorMessage="1" sqref="${v.sqref}"><formula1>${x(v.list)}</formula1></dataValidation>`:`<dataValidation type="decimal" operator="greaterThan" allowBlank="1" showErrorMessage="1" errorTitle="Floor height" error="Enter a positive number in metres." sqref="${v.sqref}"><formula1>0</formula1></dataValidation>`).join("")}</dataValidations>`:"");
+    files.push({name:`xl/worksheets/sheet${i+1}.xml`,data:enc.encode(`${T}<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0" showGridLines="0">${fr}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="18" customHeight="1"/>${cols}<sheetData>${body}</sheetData>${af}${mg}<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`)});
+  });
+  return files;
+}
+</script>
+</body>
+</html>
