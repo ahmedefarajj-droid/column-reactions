@@ -120,6 +120,11 @@ td.notes{max-width:340px;overflow:hidden;text-overflow:ellipsis;font-size:12px}
 .mh,.mf{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line2)}.mf{border-top:1px solid var(--line2);border-bottom:0;justify-content:flex-end}
 .mh .sp{flex:1}.mh .x{border:0;background:none;font-size:18px;cursor:pointer;color:var(--mut)}
 .mb{padding:10px 14px;overflow:auto;font-size:12.5px}.mb table{font-size:12px}.mb h4{margin:12px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2)}
+#findList{display:grid;gap:4px;margin-top:6px}
+.fitem{display:flex;gap:6px;align-items:center;border:1px solid var(--line2);border-radius:3px;padding:5px 6px;font-size:12px}
+.fitem .nm{flex:1;min-width:0}.fitem .nm b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.fitem .nm span{color:var(--mut);font-size:11px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fitem .btn{height:24px;padding:0 8px;font-size:12px}
 .legend{flex:none;display:flex;gap:14px;flex-wrap:wrap;padding:6px 10px;border-top:1px solid var(--line2);font-size:11.5px;color:var(--ink2)}
 .legend i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px;border:1px solid #2a3444}
 .placeholder{flex:1;display:grid;place-items:center;color:var(--mut);font-size:12.5px;text-align:center;padding:24px}
@@ -134,7 +139,7 @@ details.method p{margin:6px 0;font-size:11.5px;color:var(--ink2);line-height:1.5
 <body>
 <header class="appbar">
   <div class="mark">CR</div><div class="ttl">Column Reactions</div><div class="sub">SAFE 2012 export × DXF plan</div>
-  <div class="sp"></div><span class="ver" id="ver">v2.1 · 2026-12-05</span><button class="upd" id="btnInstall" hidden>Install as app</button><a class="upd" id="btnUpd" href="https://claude.ai/artifact/Cy2RHQDPPaB21TBh2A8795" target="_blank" rel="noopener" hidden>Update</a><div class="by">Created by Ahmed Elsayed</div>
+  <div class="sp"></div><span class="ver" id="ver">v2.2 · 2026-12-05</span><button class="upd" id="btnInstall" hidden>Install as app</button><a class="upd" id="btnUpd" href="https://claude.ai/artifact/Cy2RHQDPPaB21TBh2A8795" target="_blank" rel="noopener" hidden>Update</a><div class="by">Created by Ahmed Elsayed</div>
 </header>
 
 <div class="toolbar">
@@ -1220,8 +1225,9 @@ function reportHtml(rep,fl){
   <h4>Not written (${rep.skipped.length+rep.missing.length})</h4>${t([...rep.skipped.map(r=>({no:r.no,why:`${r.what} → ${r.ref}: ${r.why}`})),...rep.missing],[["No.",r=>r.no],["Reason",r=>r.why]])}
   <h4>Written (${rep.written.length})</h4>${t(rep.written,[["No.",r=>r.no],["What",r=>r.what],["Cell",r=>r.ref],["Value",r=>r.val]])}`;
 }
-$("fWb").addEventListener("change",async ev=>{
-  const f=ev.target.files[0];if(!f)return;
+$("fWb").addEventListener("change",ev=>{const f=ev.target.files[0];if(f)useDesignFile(f);});
+async function useDesignFile(f){
+  W.srcFile=f;
   try{await openDesign(f);$("fnW").textContent=f.name;$("fbW").classList.add("loaded");
     // floor: guessed from the DXF / SAFE file names (e.g. "... Ground Slab.dxf"), else the first floor with a punching sheet
     const names=`${S.fileNames.dxf||""} ${S.fileNames.xlsx||""}`.toLowerCase();
@@ -1232,13 +1238,13 @@ $("fWb").addEventListener("change",async ev=>{
     $("wHint").textContent=byName?`Floor "${W.floors[fi].name}" taken from the file name — change it if wrong.`:`Floor not found in the file names — "${W.floors[fi].name}" chosen; change it if wrong.`;
     if(S.results.length){refreshPunch();$("btnFill").click();}}
   catch(e){$("wHint").innerHTML=`<span style="color:var(--bad)">“${esc(f.name)}” is not a design workbook${/reaction/i.test(e.message)?" (it has no sheet named Reaction)":""}.</span> Choose the design / punching-check Excel file — the one with the <b>Reaction</b> and <b>… Punching</b> sheets — not the SAFE export. This step is optional.`;$("btnFill").disabled=true;$("wFloor").disabled=true;}
-});
+}
 $("btnFill").addEventListener("click",async()=>{
   if(!W.files||!S.results.length)return;
   const b=$("btnFill"), old=b.textContent; b.disabled=true; b.textContent="Filling…"; $("runStatus").textContent="Filling the design workbook…";
   await new Promise(r=>setTimeout(r,30));
   try{
-  const f=$("fWb").files[0]; await openDesign(f); // fresh copy every time
+  const f=W.srcFile||$("fWb").files[0]; await openDesign(f); // fresh copy every time
   const fl=W.floors[+$("wFloor").value]; const rep=fillWorkbook();
   W.blob=buildFilled(); W.outName=W.name.replace(/\.xlsx$/i,"")+` - ${fl.name} filled.xlsx`;
   $("fillBody").innerHTML=reportHtml(rep,fl); $("fillDlg").hidden=false; $("runStatus").textContent=`Design workbook filled for ${fl.name}.`;
@@ -1387,6 +1393,7 @@ if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname)){
         else say(k.error?"Update failed: "+k.error:"Already up to date.");}catch(e){say("Update failed: "+e.message);}
     };
     b.title="Check for a new version (Shift-click to change the update link)";
+
     check(true);
   }).catch(()=>{});
 }
@@ -1487,6 +1494,48 @@ $("btnExport").addEventListener("click",()=>{
       [{f:`"Load case: "&${LC}&"${U}   |   B = short side, H = long side (cm)   |   Case: int / cor / edge b (cut face = B side) / edge h (cut face = H side)"`,v:`Load case: ${X.combo}${U}   |   B = short side, H = long side (cm)   |   Case: int / cor / edge b (cut face = B side) / edge h (cut face = H side)`,s:"sub"}],[],
       ["No.","Col Model","Reaction"+U,"B (cm)","H (cm)","Case","Check"].map(h=>({v:h,s:"h"})),...fd,[],[{v:"Created by Ahmed Elsayed",s:"credit"}]],
     widths:[7,11,16,9,9,10,90],merges:["A1:G1","A2:G2",`A${D0+dRows.length+1}:G${D0+dRows.length+1}`],freeze:"A5",heights:{1:30,4:28}};
+  // ---------- Punching sheet: the design check, same formulas as the design workbook, editable inputs ----------
+  const pr=rowsSorted.filter(r=>r.type==="Column"&&r.c.kind!=="circle");
+  const P0=9, pl=P0+pr.length-1;
+  const dDef=(+$("dEff").value||0)/10, dedDef=+$("pDed").value||0;
+  const prow=pr.map((r,i)=>{const n=P0+i,alt=i%2===1,P=r.punch;
+    const cs=P?P.cs:(/^(int|cor|edge b|edge h)$/.test(r.pcode)?r.pcode:"");
+    const d=P?P.dcm:dDef, ded=P?P.ded:dedDef;
+    const T=alt?"tA":"t",N2=alt?"n2A":"n2",N3=alt?"n3A":"n3";
+    const fx=(f,v,st)=>({f,v,s:st});
+    return [{v:r.name||"?",s:alt?"bA":"b"},
+      fx(`IFERROR(IF(INDEX(Columns!$I$${R0}:$I$${last},MATCH(A${n}&"",Columns!$C$${R0}:$C$${last},0))="","",INDEX(Columns!$I$${R0}:$I$${last},MATCH(A${n}&"",Columns!$C$${R0}:$C$${last},0))),"")`,r.R??"",N2),
+      {v:+(+ded).toFixed(3),s:"inpN"},
+      fx(`IF(B${n}="","",$D$5*(B${n}-C${n}))`,P?+P.Qu.toFixed(3):"",N2),
+      {v:Math.round(r.B*1000)/10,s:alt?"iA":"i"},{v:Math.round(r.L*1000)/10,s:alt?"iA":"i"},
+      {v:cs,s:"inp"},{v:+(+d).toFixed(2),s:"inpN"},
+      fx(`IF(OR(G${n}="int",G${n}="edge b"),E${n}+H${n},E${n}+H${n}/2)`,P?+P.L.toFixed(2):"",N2),
+      fx(`IF(OR(G${n}="int",G${n}="edge h"),F${n}+H${n},F${n}+H${n}/2)`,P?+P.T.toFixed(2):"",N2),
+      fx(`IF(G${n}="int",2*(I${n}+J${n}),IF(G${n}="edge b",2*J${n}+I${n},IF(G${n}="edge h",2*I${n}+J${n},I${n}+J${n})))`,P?+P.p.toFixed(2):"",N2),
+      fx(`H${n}*K${n}`,P?+P.Ap.toFixed(2):"",N2),
+      fx(`IF(G${n}="int",4,IF(G${n}="cor",2,3))`,P?P.a:"",alt?"iA":"i"),
+      fx(`0.316*SQRT($D$2/$D$3)`,P?+P.q1.toFixed(4):"",N3),
+      fx(`0.8*SQRT($D$2/$D$3)*(0.2+M${n}*H${n}/K${n})`,P?+P.q2.toFixed(4):"",N3),
+      fx(`0.316*SQRT($D$2/$D$3)*(0.5+E${n}/F${n})`,P?+P.q3.toFixed(4):"",N3),
+      fx(`MIN(N${n},O${n},P${n},$D$4)`,P?+P.qall.toFixed(4):"",N3),
+      fx(`IF(G${n}="int",1.15,IF(G${n}="cor",1.5,1.3))`,P?P.beta:"",N2),
+      fx(`IF(D${n}="","",D${n}*10000*R${n}/(L${n}*100))`,P?+P.qp.toFixed(4):"",N3),
+      fx(`IF(S${n}="","",IF(S${n}<Q${n},"OK","NOT OK"))`,P?(P.ok?"OK":"NOT OK"):"",alt?"cA":"c"),
+      fx(`IF(S${n}="","",S${n}/Q${n})`,P?+(P.qp/P.qall).toFixed(3):"",N2),
+      {v:[r.pos,posDetail(r)].filter(Boolean).join(" — ")+(P&&P.changed?` (tool: ${r.pcode})`:""),s:alt?"noteA":"note"}];});
+  const punSheet={name:"Punching",
+    rows:[[{v:"PUNCHING SHEAR CHECK (ECP 203)",s:"title"}],
+      [{v:"fcu (N/mm²)",s:"k"},null,null,{v:+$("pFcu").value||30,s:"inpN"},{v:"Yellow cells are inputs — edit them and the sheet recalculates.",s:"hintC"}],
+      [{v:"γc",s:"k"},null,null,{v:+$("pGc").value||1.5,s:"inpN"}],
+      [{v:"Upper limit q (N/mm²)",s:"k"},null,null,{v:+$("pCap").value||1.7,s:"inpN"}],
+      [{v:"Load factor",s:"k"},null,null,{v:+$("pFac").value||1.5,s:"inpN"},{f:`"Reactions: load case "&${LC}&"${U}"`,v:`Reactions: load case ${X.combo}${U}`,s:"hintC"}],
+      [],
+      ["No.","Reaction"+U,"Deduction (t)","Qu"+U,"B (cm)","H (cm)","Case","d (cm)","L (cm)","T (cm)","p (cm)","Ap (cm²)","α","qcu1","qcu2","qcu3","q all","β","qp (N/mm²)","Check","qp / q all","Position"].map(h=>({v:h,s:"h"})),
+      [{v:"",s:"sub"},{v:"working",s:"sub"},{v:"working",s:"sub"},{v:"= factor × (R − ded.)",s:"sub"},{v:"short side",s:"sub"},{v:"long side",s:"sub"},{v:"int / cor / edge b / edge h",s:"sub"}],
+      ...prow,[],[{v:"Created by Ahmed Elsayed",s:"credit"}]],
+    widths:[7,13,12,12,8,8,10,8,9,9,9,11,5,8,8,8,8,6,11,10,10,40],
+    merges:["A1:V1","A2:C2","A3:C3","A4:C4","A5:C5",`A${pl+2}:V${pl+2}`],freeze:"B9",heights:{1:30,7:30},
+    validations:[{sqref:`G${P0}:G${pl}`,listLiteral:"int,cor,edge b,edge h"}],condOk:[`T${P0}:T${pl}`]};
   // ---------- Issues sheet ----------
   const iss=[];
   for(const r of rowsSorted) for(const t of r.issues) iss.push(["Column "+(r.name||"(no name)"),t]);
@@ -1497,7 +1546,7 @@ $("btnExport").addEventListener("click",()=>{
   const issSheet={name:"Issues",rows:[[{v:"ISSUES TO REVIEW",s:"title"}],[{v:iss.length?`${iss.length} item(s)`:"No issues",s:"sub"}],[],
       [{v:"Item",s:"h"},{v:"Details",s:"h"}],...iss.map((r,i)=>[{v:r[0],s:i%2?"wA":"w"},{v:r[1],s:i%2?"wtA":"wt"}])],
     widths:[34,110],merges:["A1:B1","A2:B2"],freeze:"A5",heights:{1:30}};
-  const blob=zipStore(xlsxParts([sumSheet,fdSheet,colsSheet,issSheet,rawSheet]));
+  const blob=zipStore(xlsxParts([sumSheet,punSheet,fdSheet,colsSheet,issSheet,rawSheet]));
   saveFile((proj?proj+" - ":"")+"Column Reactions.xlsx",blob);
 });
 // hosted page: platform download capability; offline file: plain browser download
@@ -1553,7 +1602,7 @@ const XS=(()=>{ // style registry
   const xfs=['<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'];
   names.forEach((n,i)=>{const [fo,fi,bo,nf,h,v,w,unlocked]=def[n];idx[n]=i+1;
     xfs.push(`<xf numFmtId="${nf}" fontId="${fo}" fillId="${fi}" borderId="${bo}" xfId="0" applyFont="1" applyFill="1" applyBorder="1"${nf?' applyNumberFormat="1"':""} applyAlignment="1"${unlocked?' applyProtection="1"':""}><alignment horizontal="${h}" vertical="${v}"${w?' wrapText="1"':""}/>${unlocked?'<protection locked="0"/>':""}</xf>`);});
-  const xml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${numFmts}<fonts count="${fonts.length}">${fonts.join("")}</fonts><fills count="${fills.length}">${fills.join("")}</fills><borders count="${borders.length}">${borders.join("")}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${xfs.length}">${xfs.join("")}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  const xml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${numFmts}<fonts count="${fonts.length}">${fonts.join("")}</fonts><fills count="${fills.length}">${fills.join("")}</fills><borders count="${borders.length}">${borders.join("")}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${xfs.length}">${xfs.join("")}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles><dxfs count="2"><dxf><font><b/><color rgb="FFA4161A"/></font><fill><patternFill patternType="solid"><bgColor rgb="FFFFD9D9"/></patternFill></fill></dxf><dxf><font><b/><color rgb="FF0B6B2E"/></font><fill><patternFill patternType="solid"><bgColor rgb="FFD8F3DC"/></patternFill></fill></dxf></dxfs></styleSheet>`;
   return {xml,idx};
 })();
 function xlsxParts(sheets){
@@ -1578,8 +1627,9 @@ function xlsxParts(sheets){
     const fr=s.freeze?(()=>{const m=/([A-Z]+)(\d+)/.exec(s.freeze);const ys=+m[2]-1;return `<pane ySplit="${ys}" topLeftCell="${s.freeze}" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="${s.freeze}" sqref="${s.freeze}"/>`;})():"";
     const cols=s.widths?`<cols>${s.widths.map((w,j)=>`<col min="${j+1}" max="${j+1}" width="${w}" customWidth="1"/>`).join("")}</cols>`:"";
     const af=`<sheetProtection sheet="1" objects="1" scenarios="1" formatColumns="0" formatRows="0" sort="0" autoFilter="0"/>`+(s.filter?`<autoFilter ref="${s.filter}"/>`:"");
-    const mg=(s.merges&&s.merges.length?`<mergeCells count="${s.merges.length}">${s.merges.map(m=>`<mergeCell ref="${m}"/>`).join("")}</mergeCells>`:"")+
-      (s.validations&&s.validations.length?`<dataValidations count="${s.validations.length}">${s.validations.map(v=>v.list?`<dataValidation type="list" allowBlank="1" showInputMessage="1" showErrorMessage="1" sqref="${v.sqref}"><formula1>${x(v.list)}</formula1></dataValidation>`:`<dataValidation type="decimal" operator="greaterThan" allowBlank="1" showErrorMessage="1" errorTitle="Floor height" error="Enter a positive number in metres." sqref="${v.sqref}"><formula1>0</formula1></dataValidation>`).join("")}</dataValidations>`:"");
+    const cf=(s.condOk||[]).map((ref,i)=>`<conditionalFormatting sqref="${ref}"><cfRule type="cellIs" dxfId="0" priority="${2*i+1}" operator="equal"><formula>"NOT OK"</formula></cfRule><cfRule type="cellIs" dxfId="1" priority="${2*i+2}" operator="equal"><formula>"OK"</formula></cfRule></conditionalFormatting>`).join("");
+    const mg=(s.merges&&s.merges.length?`<mergeCells count="${s.merges.length}">${s.merges.map(m=>`<mergeCell ref="${m}"/>`).join("")}</mergeCells>`:"")+cf+
+      (s.validations&&s.validations.length?`<dataValidations count="${s.validations.length}">${s.validations.map(v=>v.listLiteral?`<dataValidation type="list" allowBlank="1" showErrorMessage="1" sqref="${v.sqref}"><formula1>"${x(v.listLiteral)}"</formula1></dataValidation>`:v.list?`<dataValidation type="list" allowBlank="1" showInputMessage="1" showErrorMessage="1" sqref="${v.sqref}"><formula1>${x(v.list)}</formula1></dataValidation>`:`<dataValidation type="decimal" operator="greaterThan" allowBlank="1" showErrorMessage="1" errorTitle="Floor height" error="Enter a positive number in metres." sqref="${v.sqref}"><formula1>0</formula1></dataValidation>`).join("")}</dataValidations>`:"");
     files.push({name:`xl/worksheets/sheet${i+1}.xml`,data:enc.encode(`${T}<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0" showGridLines="0">${fr}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="18" customHeight="1"/>${cols}<sheetData>${body}</sheetData>${af}${mg}<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`)});
   });
   return files;
