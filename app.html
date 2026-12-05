@@ -134,7 +134,7 @@ details.method p{margin:6px 0;font-size:11.5px;color:var(--ink2);line-height:1.5
 <body>
 <header class="appbar">
   <div class="mark">CR</div><div class="ttl">Column Reactions</div><div class="sub">SAFE 2012 export × DXF plan</div>
-  <div class="sp"></div><span class="ver" id="ver">v2.0 · 2026-12-05</span><button class="upd" id="btnInstall" hidden>Install as app</button><a class="upd" id="btnUpd" href="https://claude.ai/artifact/Cy2RHQDPPaB21TBh2A8795" target="_blank" rel="noopener" hidden>Update</a><div class="by">Created by Ahmed Elsayed</div>
+  <div class="sp"></div><span class="ver" id="ver">v2.1 · 2026-12-05</span><button class="upd" id="btnInstall" hidden>Install as app</button><a class="upd" id="btnUpd" href="https://claude.ai/artifact/Cy2RHQDPPaB21TBh2A8795" target="_blank" rel="noopener" hidden>Update</a><div class="by">Created by Ahmed Elsayed</div>
 </header>
 
 <div class="toolbar">
@@ -205,7 +205,7 @@ details.method p{margin:6px 0;font-size:11.5px;color:var(--ink2);line-height:1.5
     </div>
     <div class="sec"><h3>Design workbook</h3>
       <div class="in">
-        <label class="btn file" id="fbW">Open design workbook <span class="fn" id="fnW">.xlsx</span><input type="file" id="fWb" accept=".xlsx"></label>
+        <label class="btn file" id="fbW" title="Your design / punching-check workbook (sheets Reaction, Ground Punching …) — optional">Open design workbook <span class="fn" id="fnW">.xlsx</span><input type="file" id="fWb" accept=".xlsx"></label>
         <label class="fld"><span>Floor</span><select id="wFloor" disabled></select></label>
         <div><button class="btn primary" id="btnFill" disabled>Fill workbook</button></div>
         <div class="hint" id="wHint">Open your design workbook after Run: it is filled straight away (reactions, Col Model, B/H, punching Case) and you download the filled copy. Formula cells, d and deductions are never touched.</div>
@@ -1231,7 +1231,7 @@ $("fWb").addEventListener("change",async ev=>{
     $("wFloor").disabled=false;$("btnFill").disabled=!S.results.length;
     $("wHint").textContent=byName?`Floor "${W.floors[fi].name}" taken from the file name — change it if wrong.`:`Floor not found in the file names — "${W.floors[fi].name}" chosen; change it if wrong.`;
     if(S.results.length){refreshPunch();$("btnFill").click();}}
-  catch(e){$("wHint").textContent="This workbook does not have the expected layout: "+e.message;$("btnFill").disabled=true;}
+  catch(e){$("wHint").innerHTML=`<span style="color:var(--bad)">“${esc(f.name)}” is not a design workbook${/reaction/i.test(e.message)?" (it has no sheet named Reaction)":""}.</span> Choose the design / punching-check Excel file — the one with the <b>Reaction</b> and <b>… Punching</b> sheets — not the SAFE export. This step is optional.`;$("btnFill").disabled=true;$("wFloor").disabled=true;}
 });
 $("btnFill").addEventListener("click",async()=>{
   if(!W.files||!S.results.length)return;
